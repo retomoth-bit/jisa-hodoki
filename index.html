@@ -554,7 +554,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
         <p class="calstatus" id="calStatus" role="status"></p>
       </div>
     </details>
-    <details class="pl-row" id="rowHabit"><summary><span>生活時間と場所</span><em id="stHabit"></em></summary>
+    <details class="pl-row" id="rowHabit"><summary><span>拠点と生活時間</span><em id="stHabit"></em></summary>
     <form class="panel" id="f" autocomplete="off">
       <div class="modes" role="group" aria-label="モード">
         <button type="button" data-mode="intl" aria-pressed="true">国外移動</button>
@@ -568,7 +568,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
           <label>就寝<input type="time" id="bed" value="23:30" step="900"></label>
           <label>起床<input type="time" id="wake" value="07:00" step="900"></label>
         </div>
-        <label>いる場所（出発地）<select id="origin"></select></label>
+        <label>拠点（出発地）<select id="origin"></select></label>
         <label>睡眠中に心拍が最も下がる時刻（任意）<input type="time" id="hrMin" step="300"></label>
         <p class="hint">スマートウォッチやリングで、睡眠中に心拍が一番下がる時刻がわかる方は入れてください。体内時計をより正確に計算できます。</p>
       </fieldset>
@@ -1866,7 +1866,8 @@ function sheet(q,body,{next,nextLabel='次へ',back=true,sub=''}={}){
   const f=box.querySelector('input,select');if(f&&!('ontouchstart' in window))f.focus();
 }
 const step=fn=>{stack.push(fn);fn()};
-function close(){wz.hidden=true;document.body.style.overflow='';stack=[];render();planCard()}
+function close(){if(draft&&draft.keep){$('weFrom').value=draft.keep[0];$('weTo').value=draft.keep[1];draft.keep=null}   // 途中でやめたら、前の休日の期間に戻す
+  wz.hidden=true;document.body.style.overflow='';stack=[];render();planCard()}
 const choices=(list)=>`<div class="wz-choices">${list.map(([v,t,s])=>`<button type="button" data-v="${v}"><b>${t}</b>${s?`<span>${s}</span>`:''}</button>`).join('')}</div>`;
 const onChoice=fn=>box.querySelectorAll('.wz-choices button').forEach(b=>b.onclick=()=>fn(b.dataset.v));
 const val=id=>box.querySelector('#'+id).value;
@@ -1937,6 +1938,7 @@ function earlyBy(){sheet('何で移動しますか',choices([['rail','新幹線�
   onChoice(v=>{$('eDate').value=draft.eDate;$('eWake').value=draft.eWake;$('eBy').value=v;commit('early')})}
 /* 休み：次の休みを見せる → 休みの日の睡眠 */
 function wkBreak(){
+  if(!draft.keep)draft.keep=[$('weFrom').value,$('weTo').value];
   $('weFrom').value='';$('weTo').value='';
   let txt='';try{const p=planWeekend(read());txt=p.summary[0][1]+'　'+p.summary[0][2]}catch(e){}
   sheet('調整する休日は',`<p class="wz-sum">${esc(txt)}</p>${choices([['ok','この休日で計画する',''],['own','期間を入力する','有給休暇をつなげた連休、年末年始など']])}`,{sub:'休日の最終日の夜から、休み明けにかけて元に戻す計画を作ります。',next:null});
@@ -1948,6 +1950,7 @@ function wkSleep(){sheet('休日は、何時に寝て<br>何時に起きまし�
   {sub:`だいたいで大丈夫です。平日は ${$('bed').value} に寝て ${$('wake').value} に起きる設定です。`,nextLabel:'計画を作る',next:()=>{$('weBed').value=val('w_wb');$('weWake').value=val('w_ww');commit('weekend')}})}
 
 function commit(m){
+  if(draft)draft.keep=null;
   mode=m;try{localStorage.removeItem('jisa-log')}catch(e){}
   if(m==='weekend'&&!$('weFrom').value){const st=read(),h=city(st.origin),b=findBreak(st,h,h.zone==='Asia/Tokyo');$('weFrom').value=isoD(b.s);$('weTo').value=isoD(b.e)}   // 日がたっても、同じ休日の計画のままにする
   window.PLAN_ON=true;LS('jisa-plan','1');LS('jisa-onboarded','1');
@@ -1973,16 +1976,20 @@ function planCard(){
   const c=$('planCard');if(!c)return;
   const has=window.PLAN_ON&&lastPlan&&lastPlan.groups&&lastPlan.groups.length;
   $('rowSum').hidden=$('outDays').hidden=$('daysHead').hidden=!has;$('rowNotif').hidden=!has&&!pushId;
-  $('stNotif').textContent=IN_CLAUDE||!PUSH_API?'':pushId?'通知オン':'通知オフ';$('stHabit').textContent=`${$('bed').value}–${$('wake').value}・${$('origin').value}`;
+  $('stNotif').textContent=IN_CLAUDE||!PUSH_API?'':pushId?'通知オン':'通知オフ';$('stHabit').textContent=`${$('origin').value}・${$('bed').value}–${$('wake').value}`;
   if(!has){c.innerHTML=`<small>計画</small><b>まだ計画はありません</b>${choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻します']])}`;
     c.querySelectorAll('.wz-choices button').forEach(b=>b.onclick=()=>start(b.dataset.v));return}
   let line='';
   if(mode==='intl')line=[$('origin').value,...legs.map(l=>l.to)].join(' → ')+(legs[0]?`<br><span>${md(new Date(legs[0].date+'T00:00:00Z'))} ${legs[0].time} 発</span>`:'');
   if(mode==='early')line=`${md(new Date($('eDate').value+'T00:00:00Z'))} ${$('eWake').value} 起き・${MODE[$('eBy').value]?MODE[$('eBy').value].n:''}`;
   if(mode==='weekend')line=lastPlan.summary[0][1]+'<br><span>'+lastPlan.summary[0][2]+'</span>';
-  c.innerHTML=`<small>${MODE_N[mode]}</small><b>${line}</b><div class="pl-btns"><button type="button" class="ghost" id="plEdit">作り直す</button><button type="button" class="linkbtn" id="plDel">計画を消す</button></div>`;
-  $('plEdit').onclick=()=>{stack=[];step(()=>{sheet('どんな計画を作りますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻します']]),{next:null,back:false});onChoice(v=>start(v))})};
-  $('plDel').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='もう一度押すと消えます';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='計画を消す'}},4000);return}window.PLAN_ON=false;LS('jisa-plan','0');try{localStorage.removeItem('jisa-log')}catch(e){}try{if(pushId)pushStop()}catch(e){}render();planCard()};
+  c.innerHTML=`<small>${MODE_N[mode]}</small><b>${line}</b><div class="pl-btns"><button type="button" class="ghost" id="plEdit">計画を変更</button></div>`;
+  $('plEdit').onclick=()=>{stack=[];step(()=>{sheet('計画をどう変えますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻します'],['none','計画をやめる',pushId?'いつもの一日に戻します。お知らせも止まります':'いつもの一日に戻します']]),{sub:'新しい計画ができるまで、今の計画はそのまま残ります。',next:null,back:false});onChoice(v=>v==='none'?stopPlan():start(v))})};
+}
+/* 計画をやめて、いつもの一日に戻す */
+function stopPlan(){
+  window.PLAN_ON=false;LS('jisa-plan','0');try{localStorage.removeItem('jisa-log')}catch(e){}try{if(pushId)pushStop()}catch(e){}
+  close();render();planCard();
 }
 window.planCard=planCard;
 $('f').addEventListener('input',()=>setTimeout(planCard,0));$('f').addEventListener('change',()=>setTimeout(planCard,0));
