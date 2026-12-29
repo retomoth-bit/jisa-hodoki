@@ -508,7 +508,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
         <p class="base">わかる項目だけで大丈夫。できなかった日があっても、残りの予定を組み直します。答えはこの端末にだけ残ります。</p>
       </section>
       <section class="t-in">
-        <h4>今朝の数字<span class="opt">時計や指輪で測っている人は</span></h4>
+        <h4>スマートウォッチ・リングの数字<span class="opt" style="white-space:nowrap;display:inline-block">任意</span></h4>
         <div class="grid">
           <label>心拍が一番下がった時刻<input type="time" id="inMin"></label>
           <label>夜の心拍の揺らぎ HRV<input type="number" id="inHrv" inputmode="decimal" placeholder="—"></label>
@@ -536,7 +536,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     <details class="pl-row" id="rowNotif"><summary><span>通知とカレンダー</span><em id="stNotif"></em></summary>
       <div class="cal">
         <div id="pushBox" class="pushbox" hidden>
-          <p class="hint">「光を浴びる」と「就寝」の時刻に、スマホに通知が届く。</p>
+          <p class="hint">「光を浴びる」と「就寝」の時刻に、スマホへ通知が届きます。</p>
           <div id="iosGuide" class="guidebox" hidden>
             <b>通知を受け取るには、まずホーム画面に追加</b>
             <ol><li>画面下の共有ボタン（四角に上向き矢印）を押す</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「時差ほどき」から開き直す</li></ol>
@@ -547,8 +547,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
           <button type="button" id="pushStop" class="linkbtn" hidden>通知を止める</button>
         </div>
         <label class="chk"><input type="checkbox" id="notifAll"> すべての予定を通知する（光を避ける・入浴も毎日）</label>
-        <p class="hint">届くのは「光を浴びる」と「就寝」だけ。国外に着いてからの3日間は、「光を避ける」と「入浴」も届く。</p>
-        <p class="hint" id="calInfo">「光を浴びる」「光を避ける」「就寝」を予定として入れる。カレンダーのリマインダーがスマホに通知される。</p>
+        <p class="hint">届くのは、「光を浴びる」と「就寝」のお知らせだけです。国外に着いてからの3日間は、「光を避ける」と「入浴」も届きます。</p>
+        <p class="hint" id="calInfo">「光を浴びる」「光を避ける」「就寝」を、カレンダーの予定に入れます。時刻が近づくと、カレンダーからスマホに通知が届きます。</p>
         <button type="button" id="calBtn" class="calbtn">Googleカレンダーに登録</button>
         <p class="hint" id="calHow" hidden></p>
         <p class="calstatus" id="calStatus" role="status"></p>
@@ -570,7 +570,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
         </div>
         <label>いる場所（出発地）<select id="origin"></select></label>
         <label>睡眠中に心拍が最も下がる時刻（任意）<input type="time" id="hrMin" step="300"></label>
-        <p class="hint">スマートウォッチや指輪で、睡眠中に心拍が最も下がる時刻がわかれば入れる。体内時計の位置を、その時刻で決める。</p>
+        <p class="hint">スマートウォッチやリングで、睡眠中に心拍が一番下がる時刻がわかる方は入れてください。体内時計をより正確に計算できます。</p>
       </fieldset>
 
       <fieldset data-for="intl">
@@ -581,8 +581,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
           <button type="button" id="addReturn" class="ghost">＋ 帰りの便</button>
         </div>
         <label>最初の移動の準備日数 <span class="rangeval" id="prepVal">3日</span><input type="range" id="prep" min="0" max="7" value="3"></label>
-        <p class="hint">飛行機を予約するときは、席は主翼の上に。機体が大きいほど、また朝の便ほど揺れにくい。</p>
-        <p class="hint">移動時間は行き先と移動手段を選ぶと距離からの目安が入るので、乗継込みの実際の時間に直す。A→B→C→A のように何区間でも入れられる。体内時計は区間ごとにリセットせず、旅程全体を通して計算する。時計を進めるか遅らせるかは、早く合う方を自動で選ぶ。</p>
+        <p class="hint">飛行機をこれから予約するなら、主翼の上あたりの席がおすすめです。大きな機体や朝の便ほど揺れにくくなります。</p>
+        <p class="hint">行き先と移動手段を選ぶと、移動時間の目安が入ります。乗り継ぎを含めた実際の時間に直してください。A→B→C→A のように、何区間でも入れられます。体内時計は旅の全体を通して計算し、進めるか遅らせるかは、早く合うほうを自動で選びます。</p>
       </fieldset>
 
       <fieldset data-for="early" hidden>
@@ -593,7 +593,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
         </div>
         <label>移動手段<select id="eBy"><option value="rail">新幹線・電車</option><option value="air">飛行機</option><option value="bus">バス</option><option value="car">車（自分で運転）</option><option value="ship">船</option></select></label>
         <label>前倒しの準備日数 <span class="rangeval" id="ePrepVal">2日</span><input type="range" id="ePrep" min="0" max="3" value="2"></label>
-        <p class="hint">新幹線の始発や早朝便など。前倒しは「早く寝る」より「早く起きて朝の光」の方が効く。</p>
+        <p class="hint">新幹線の始発や早朝の便に乗るときに使います。早く寝ようとするより、早く起きて朝の光を浴びるほうが効果があります。</p>
       </fieldset>
 
       <fieldset data-for="weekend" hidden>
@@ -606,7 +606,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
           <label>休みの初日（任意）<input type="date" id="weFrom"></label>
           <label>休みの最終日（任意）<input type="date" id="weTo"></label>
         </div>
-        <p class="hint">上の「平日の睡眠」と比べて、休みの日に体内時計がどれだけ西へ旅しているかを出す。休みの期間は、土日と祝日から次の休みを自動で見つける。有給などでつなげるときだけ、初日と最終日を入れる。</p>
+        <p class="hint">平日の睡眠と比べて、休みの日に体内時計がどれだけ遅れたかを計算します。次の休みは、土日と祝日から自動で見つけます。有給などでつなげるときだけ、初日と最終日を入れてください。</p>
       </fieldset>
 
     </form>
@@ -616,29 +616,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     </details>
     </div>
     <details class="pl-more"><summary>このアプリの考え方と根拠</summary>
-    <p class="intro">体内時計の位置を推定して、光・食事・睡眠の時刻を日ごとに組み立てる。国外移動も、早朝出発も、休日の調整も同じ仕組みで扱う。</p>
+    <p class="intro">体内時計がいま何時ごろかを計算して、光・食事・睡眠の時刻を日ごとに決めています。国外移動も、早朝出発も、休日の調整も、しくみは同じです。</p>
     <div class="guide">
     <section>
-      <h3>軸は「体温最低点」</h3>
-      <p>体内時計の位置は、深部体温が一番下がる時刻で表せる。目安は、いつもの起床時刻の約2時間前（睡眠7時間以下）、約3時間前（それより長い）。睡眠中に心拍が最も下がる時刻がわかれば、それを使う。この点より<b>後</b>に浴びた光は時計を進め、<b>前</b>に浴びた光は遅らせる。</p>
+      <h3>体温が一番下がる時刻が目印</h3>
+      <p>体の内側の温度は、明け方に一番低くなります。この時刻が、体内時計の目印です。睡眠が7時間以下なら起きる約2時間前、それより長ければ約3時間前とみています。睡眠中に心拍が一番下がる時刻がわかれば、そちらを使います。この時刻より<b>後</b>に浴びた光は時計を進め、<b>前</b>に浴びた光は遅らせます。</p>
     </section>
     <section>
       <h3>光</h3>
       <ul>
-        <li>体内時計に効くのは朝と夜の光。昼の光はあまり時計を動かさない。</li>
-        <li>外で浴びる時間は太陽の高さで変わる。日が高い土地・季節なら晴れて10分、冬の高緯度の朝なら曇りで1時間近く要る。日ごとの目安は「日ごとの予定」に出す。日陰や曇りでも室内よりずっと明るい。室内照明だけでは弱い。</li>
-        <li>夜は照明を暖色で暗めに。明るい店に15分いるだけでも時計は動く。寝室は暗く。</li>
-        <li>避ける時間帯はサングラス。外に出られない時刻は光療法の機器で代用できる。</li>
+        <li>体内時計を動かすのは、おもに朝と夜の光です。昼の光ではあまり動きません。</li>
+        <li>外で浴びる時間は、太陽の高さで変わります。日が高い土地や季節なら、晴れの日で10分。冬の北国の曇った朝なら、1時間近くかかります。日ごとの目安は「日ごとの予定」に出ます。日陰や曇りの日でも、室内よりずっと明るいです。</li>
+        <li>夜は照明を暖色で暗めにしましょう。明るい店に15分いるだけでも時計は動きます。寝室は暗くしてください。</li>
+        <li>光を避ける時間に出かけるなら、サングラスをかけましょう。外に出られないときは、光療法の機器でも代わりになります。</li>
       </ul>
     </section>
     <section>
       <h3>食事・運動・体温</h3>
       <ul>
-        <li>脳の時計は光で、内臓の時計は食事の時刻で合う。現地の朝食の時刻を毎日そろえる。</li>
-        <li>運動は身体時刻の朝と昼過ぎで時計を進め、夜で遅らせる。早歩きでもよい。</li>
-        <li>寝る1〜2時間前に40〜42℃の湯に10分。放熱が進んで寝つきが良くなる。</li>
-        <li>カフェインは就寝8時間前まで。仮眠は20分まで、15時より前。</li>
-        <li>メラトニンは日本では医薬品。使うなら医師に相談を。</li>
+        <li>脳の時計は光で、胃腸などの時計は食事の時刻で合っていきます。現地では、朝食を毎日同じ時刻にとりましょう。</li>
+        <li>運動は、体にとっての朝と昼過ぎなら時計を進め、夜なら遅らせます。早歩きでも十分です。</li>
+        <li>寝る1〜2時間前に、40〜42℃のお湯に10分つかりましょう。体の熱が逃げて、寝つきがよくなります。</li>
+        <li>カフェインは寝る8時間前までにしましょう。昼寝は15時より前に、20分までにしてください。</li>
+        <li>メラトニンは、日本では医薬品です。使いたいときは医師に相談してください。</li>
       </ul>
     </section>
   </div>
@@ -662,7 +662,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     </ul>
   </section>
     </details>
-    <p class="foot">推定は一般的な生理モデルにもとづく目安。持病や服薬がある場合、交代勤務の人は医師に相談を。入力内容はこのブラウザにだけ保存される。</p>
+    <p class="foot">時刻はあくまで目安で、合い方には個人差があります。持病のある方、薬を飲んでいる方、夜勤や交代勤務の方は、先に医師に相談してください。</p>
+    <p class="foot" style="margin-top:8px">入力した内容は、お使いの端末に保存されます。通知をオンにしたときは、お知らせの時刻と文面を配信用のサーバーに送ります。</p>
   </div>
 
 
@@ -728,12 +729,11 @@ function makeDay(o){
     r.seekOut=inter(r.seek,day);r.seekIn=minus(r.seek,day);const avDay=inter(r.avoid,day);
     if(len(r.seekIn)<30&&len(r.seekOut)>=len(r.seekIn)){r.seekOut=r.seek;r.seekIn=[]}else if(len(r.seekOut)<30){r.seekIn=r.seek;r.seekOut=[]}
     const extra=[];
-    if(len(r.seekOut)>=30)extra.push(`${ivs(r.seekOut)} の光は目から入る。日陰や曇りの屋外でも足りるので、まぶしければ日陰で。この時間はサングラスを外し、太陽は直接見ない`);
-    if(len(r.seekIn)>=30)extra.push(`${ivs(r.seekIn)} は外が暗い。照明を全開に（光療法ライトがあれば使う）`);
-    if(len(r.seekOut)>=30&&len(r.seekIn)>=30)extra.push(`${ivs(r.seekOut)} は外に出て浴びる`);
-    if(len(avDay)>=30)extra.push(`${ivs(avDay)} は外が明るい。外に出るならサングラス`);
+    if(len(r.seekOut)>=30)extra.push(`${ivs(r.seekOut)} は、サングラスを外して外の光を浴びましょう。日陰や曇りの日でも十分なので、まぶしければ日陰で大丈夫です。太陽は直接見ないでください。`);
+    if(len(r.seekIn)>=30)extra.push(`${ivs(r.seekIn)} は外が暗いので、部屋の照明を全部つけて過ごしましょう。光療法ライトがあれば使ってください。`);
+    if(len(avDay)>=30)extra.push(`${ivs(avDay)} は外が明るいので、出かけるときはサングラスをかけてください。`);
     const avEve=inter(minus(r.avoid,day),lin(17*60,3*60));
-    if(o.dir&&len(avEve)>=30)extra.push(`${ivs(avEve)} は照明を暖色で暗めに。コンビニなど明るい店は15分でも時計が動くので寄らない`);
+    if(o.dir&&len(avEve)>=30)extra.push(`${ivs(avEve)} は、照明を暖色で暗めにしましょう。コンビニのような明るい店は15分いるだけでも時計が動くので、寄らずに帰るのがおすすめです。`);
     r.notes=[...(o.notes||[]),...extra];
     if(len(r.seekOut)>=30){const[a,b]=lightDose(o.iso,o.city,r.seekOut);r.lightTxt=`晴れなら${a}分、曇りなら${b}分`;r.lightMin=[a,b]}}
   /* 入浴：就寝の90分前（1〜2時間前に40〜42℃で10分）。機内と、到着前・出発後の時間には置かない */
@@ -915,58 +915,58 @@ function clim(name,iso){const C=window.CLIMATE&&window.CLIMATE.data;const v=C&&C
 function climNotes(t,iso){
   const out=[];const h=clim(t.tc.name,iso),p=clim(t.fc.name,iso);if(!h)return{notes:out,gap:0};
   const mean=v=>(v[0]+v[1])/2;
-  if(h[0]>=30)out.push(`${t.tc.name}のこの時期の最高気温は平年${h[0]}℃前後。外の光は暑くなる前の時間に。日陰でも十分明るい。水分を多めに。入浴は湯船より10分のシャワーで十分`);
-  else if(h[0]<=5)out.push(`${t.tc.name}のこの時期の最高気温は平年${h[0]}℃前後。外の光は厚着して、短くても浴びる。足りない分は明るい窓辺で`);
+  if(h[0]>=30)out.push(`${t.tc.name}のこの時期の最高気温は平年${h[0]}℃前後です。外に出るのは暑くなる前がおすすめで、日陰でも十分明るいです。水分は多めにとってください。お風呂は10分のシャワーで十分です。`);
+  else if(h[0]<=5)out.push(`${t.tc.name}のこの時期の最高気温は平年${h[0]}℃前後です。暖かくして、短い時間でも外の光を浴びましょう。足りない分は明るい窓辺で補えます。`);
   let gap=0;
   if(p){gap=Math.round(Math.abs(mean(h)-mean(p)));
-    if(gap>=15)out.push({w:1,t:`${t.fc.name}より平均気温が${gap}℃${mean(h)>mean(p)?'高い':'低い'}。体温の調節にも負担がかかり、時差とは別に疲れやすい。着いて2日は予定を詰めない`});}
+    if(gap>=15)out.push({w:1,t:`${t.fc.name}より平均気温が${gap}℃${mean(h)>mean(p)?'高い':'低い'}です。気温の差だけでも疲れやすいので、着いて2日は予定を詰めないようにしましょう。`});}
   return{notes:out,gap:gap>=15?gap:0,text:`${t.tc.name} ${+iso.slice(5,7)}月の平年 最高${h[0]}℃・最低${h[1]}℃`};
 }
 
 /* 移動手段 */
 const MODE={air:{n:'飛行機',in:'機内',kmh:800,pad:0.5},rail:{n:'新幹線・電車',in:'車内',kmh:180,pad:0.3},bus:{n:'バス',in:'車内',kmh:60,pad:0.3},car:{n:'車（自分で運転）',in:'運転中',kmh:70,pad:0.2},ship:{n:'船',in:'船内',kmh:30,pad:0.5}};
 const MODE_OPTS=Object.entries(MODE).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
-const DVT='片脚だけの腫れ、ふくらはぎの痛みや熱っぽさが出たら早めに受診。急な息苦しさや胸の痛みはすぐ救急へ';
+const DVT='片脚だけの腫れ、ふくらはぎの痛みや熱っぽさが出たら、早めに受診してください。急に息苦しくなったり胸が痛んだりしたときは、すぐに救急車を呼んでください。';
 /* 移動中の過ごし方。o: name, fSleep, avoid, seek, mealsIn, dur(分), cbtF, fl, zoneChange */
 function transitNotes(by,o){
   const m=MODE[by]||MODE.air,N=[],long=o.dur>=120,vlong=o.dur>=240;
   if(by==='car'){
     const risk=inter(o.fl,lin(o.cbtF-120,o.cbtF+120));
-    if(len(risk))N.push({w:1,t:`${ivs(risk)} は体温最低点の前後で、一日で一番眠い時間帯。この時間の運転はできれば避けるか、誰かと交代する`});
-    N.push('2時間ごとに休憩して、車を降りて歩く');
-    N.push('眠気が来たら安全な場所に止め、コーヒーを飲んですぐ15〜20分の仮眠。起きるころにカフェインが効き始める');
-    if(len(o.avoid))N.push(`${ivs(o.avoid)} は光を避けたい時間帯。運転中はサングラスで`);
-    if(len(o.seek))N.push(`${ivs(o.seek)} は光を浴びたい時間帯。休憩は外で`);
+    if(len(risk))N.push({w:1,t:`${ivs(risk)} は、一日で一番眠い時間です。この時間の運転はできれば避けるか、誰かと交代してください。`});
+    N.push('2時間ごとに休憩して、車を降りて歩きましょう。');
+    N.push('眠くなったら安全な場所に止めて、コーヒーを飲んですぐに15〜20分眠りましょう。起きるころにカフェインが効いてきます。');
+    if(len(o.avoid))N.push(`${ivs(o.avoid)} は光を避けたい時間です。運転中はサングラスをかけましょう。`);
+    if(len(o.seek))N.push(`${ivs(o.seek)} は光を浴びたい時間です。休憩は外でとりましょう。`);
   }else{
-    N.push(len(o.fSleep)?`${m.in}で寝るのは ${ivs(o.fSleep)}（${o.name}の夜）。アイマスクと耳栓`:`${o.name}は昼の時間帯。${m.in}ではなるべく起きておく`);
-    if(len(o.fSleep))N.push(`${m.in}で寝る時間があるので、乗る前と${m.in}のコーヒー・緑茶は控える`);
-    if(len(o.avoid))N.push(`${ivs(o.avoid)} は`+{air:'窓を閉めて画面も暗く',rail:'通路側の席か、窓のブラインドを下ろす。アイマスクも',bus:'カーテンを閉めてアイマスク',ship:'船室の中で過ごす'}[by]);
-    if(len(o.seek))N.push(`${ivs(o.seek)} は`+{air:'起きて明るく過ごす',rail:'窓側の席で外を見て過ごす',bus:'カーテンを開けて外を見る',ship:'デッキに出て外の光を浴びる'}[by]);
+    N.push(len(o.fSleep)?`${m.in}で寝るのは ${ivs(o.fSleep)}（${o.name}の夜）です。アイマスクと耳栓があると眠りやすくなります。`:`${o.name}は昼の時間です。${m.in}ではなるべく起きていましょう。`);
+    if(len(o.fSleep))N.push(`${m.in}で眠れるように、乗る前と${m.in}ではコーヒーや緑茶を控えましょう。`);
+    if(len(o.avoid))N.push(`${ivs(o.avoid)} は`+{air:'窓を閉めて、画面も暗くしましょう。',rail:'通路側の席に座るか、窓のブラインドを下ろしましょう。アイマスクも役立ちます。',bus:'カーテンを閉めて、アイマスクをしましょう。',ship:'船室の中で過ごしましょう。'}[by]);
+    if(len(o.seek))N.push(`${ivs(o.seek)} は`+{air:'起きて、明るくして過ごしましょう。',rail:'窓側の席で外を見て過ごしましょう。',bus:'カーテンを開けて外を見ましょう。',ship:'デッキに出て、外の光を浴びましょう。'}[by]);
   }
-  N.push(`${o.name}の時刻で食べる。`+(o.mealsIn.length?`${o.mealsIn.map(x=>fmt(x.t)).join('・')} ごろの食事はとり、`:'')+'それ以外は軽く、食べ過ぎない。水はこまめに');
-  if(by!=='car')N.push(o.zoneChange?`乗ったら時計を${o.name}の時刻に。酒は控える`:'酒は控える');
+  N.push(`${o.name}の時刻に合わせて食べましょう。`+(o.mealsIn.length?`${o.mealsIn.map(x=>fmt(x.t)).join('・')} ごろの食事はとって、`:'')+'それ以外は軽めにして、食べ過ぎないようにしてください。水はこまめに飲みましょう。');
+  if(by!=='car')N.push(o.zoneChange?`乗ったら時計を${o.name}の時刻に合わせましょう。お酒は控えめに。`:'お酒は控えめに。');
   if(by==='air'){
-    N.push('2時間に1回は通路を歩く。座っている間も、ふくらはぎを動かす');
-    N.push('足が床につかないときは、荷物などを足台にして、座面の縁で太ももの裏を圧迫しない');
-    N.push('座っている間はベルトを締めたまま。揺れによるけがのほとんどは、ベルトをしていない人');
-    N.push('揺れや不安で落ち着かないときは、4秒吸って8秒吐くを10回。吐く息を長くすると神経が静まる');
+    N.push('2時間に1回は通路を歩きましょう。座っている間も、ときどきふくらはぎを動かしてください。');
+    N.push('足が床につかないときは、荷物などを足台にしましょう。太ももの裏が座面の縁で圧迫されるのを防げます。');
+    N.push('座っている間はベルトを締めたままにしてください。揺れでけがをする人のほとんどは、ベルトをしていません。');
+    N.push('揺れや不安で落ち着かないときは、4秒吸って8秒吐く呼吸を10回しましょう。吐く息を長くすると気持ちが落ち着きます。');
     if(vlong)N.push(DVT);
   }
   if(by==='rail'){
-    if(long)N.push('1〜2時間に1回はデッキまで歩く');
-    N.push('人の多さや音で消耗しやすい人は、ノイズキャンセリングのイヤホン、車両の端の席、混む時間を避ける。降りた直後に予定を詰めない');
+    if(long)N.push('1〜2時間に1回はデッキまで歩きましょう。');
+    N.push('人混みや音で疲れやすい方は、ノイズキャンセリングのイヤホンを使い、混む時間を避けて車両の端の席を選ぶと楽です。降りた直後は予定を詰めないようにしましょう。');
   }
   if(by==='bus'){
-    N.push('シートベルトを締める。休憩のたびに降りて歩く');
-    N.push('酔いやすい人は前のほうの席で遠くを見る。スマホや読書は避ける');
+    N.push('シートベルトを締めてください。休憩のたびに降りて歩きましょう。');
+    N.push('酔いやすい方は、前のほうの席で遠くを見ましょう。スマホや読書は避けてください。');
     if(vlong)N.push(DVT);
   }
   if(by==='ship'){
-    N.push('揺れが一番小さいのは、船の中央・低いデッキ。においを避けるなら外気に近い場所');
-    N.push('穏やかなら遠くの水平線をぼんやり見る。荒れてきたら目を閉じて仰向けになり、頭を動かさない。スマホや読書は避ける');
-    N.push('乗る1〜2時間前に、消化のよい軽食を腹八分で。脂っこいもの・酒・多すぎるカフェインは控える');
-    N.push('酔い止めを使うなら、気持ち悪くなってからではなく乗る30〜60分前に');
-    N.push('揺れや不安で落ち着かないときは、4秒吸って8秒吐くを10回');
+    N.push('揺れが一番小さいのは、船の中央の低いデッキです。においが気になるときは、外の空気に近い場所へ。');
+    N.push('海が穏やかなら、遠くの水平線をぼんやり眺めましょう。荒れてきたら仰向けで目を閉じ、頭を動かさないようにします。スマホや読書は避けてください。');
+    N.push('乗る1〜2時間前に、消化のよいものを腹八分で食べておきましょう。脂っこいもの、お酒、カフェインのとりすぎは控えてください。');
+    N.push('酔い止めを使うなら、気持ち悪くなる前、乗る30〜60分前に飲んでおきましょう。');
+    N.push('揺れや不安で落ち着かないときは、4秒吸って8秒吐く呼吸を10回しましょう。');
   }
   return N;
 }
@@ -1015,9 +1015,9 @@ function planIntl(st){
   if(o0.morn){o0.pre=Math.floor(room0/5)*5;o0.gain=Math.round(o0.pre*PRE_GAIN/5)*5;o0.post=Math.ceil((o0.T-o0.gain)/o0.rate.post)}
   const early0=need0!=null&&L[0].depMin-lead0<W-(dir>0?Math.min(o0.pre,PRE_CAP):0);
   const eveOf=(l,w,b)=>{if(l.depMin<300)return null;const n=l.depMin-leadOf(l);if(n>=w)return null;const bed=b-Math.min(120,w-n),z=mod(n-bed);return{need:n,bed,none:z<180||z>720}};
-  const eveTxt=(e,l)=>e.none?`明日は${fmt(l.depMin)}発で、眠る時間がほとんどない。早めに休み、残りは移動中に眠る。${fmt(e.need)}には起きる`:`明日は${fmt(l.depMin)}発。今夜は早めに寝て、${fmt(e.need)}までに起きる`;
+  const eveTxt=(e,l)=>e.none?`明日は${fmt(l.depMin)}発で、眠る時間がほとんどありません。早めに休んで、残りは移動中に眠りましょう。${fmt(e.need)}には起きてください。`:`明日は${fmt(l.depMin)}発です。今夜は早めに寝て、${fmt(e.need)}までに起きましょう。`;
   const pre0=Math.min(o0.pre,PRE_CAP),ev0=early0?eveOf(L[0],W-dir*pre0,B-dir*pre0):null;
-  const mornTxt=ev0&&ev0.none?`前の晩は早めに休み、眠れない分は移動中に眠る（${fmt(need0)}には起きる）`:early0?`前の晩は早めに寝て、${fmt(need0)}までに起きる`:'前の晩はいつもどおり眠る';
+  const mornTxt=ev0&&ev0.none?`前の晩は早めに休み、眠れない分は移動中に眠ります（${fmt(need0)}には起きます）`:early0?`前の晩は早めに寝て、${fmt(need0)}までに起きます`:'前の晩はいつもどおり眠ります';
   o0.capped=o0.pre>PRE_CAP;
   if(o0.capped){o0.pre=Math.round(PRE_CAP/5)*5;o0.gain=Math.round(o0.pre*PRE_GAIN/5)*5;o0.post=Math.ceil((o0.T-o0.gain)/o0.rate.post)}
 
@@ -1026,10 +1026,10 @@ function planIntl(st){
   for(let i=1;i<=P&&o0.T;i++){
     const S=Math.max(0,o0.pre-(P-i)*o0.rate.pre),Sp=Math.max(0,o0.pre-(P-i+1)*o0.rate.pre);
     const notes=[];
-    if(S===0)notes.push('まだずらさない。起床時刻を毎日そろえて、時計の位置を安定させておく');
-    else if(Sp===0)notes.push(dir>0?`今日から前倒し。起床を${fmt(W-dir*S)}に、起きたらすぐ屋外の光`:`今日から後ろ倒し。夜の光で寝る時刻を${fmt(B-dir*S)}へ、朝はサングラス`);
-    if(i===1&&L[0].by==='air')notes.push('これから予約するなら、席は主翼の上に。機体が大きいほど、また朝の便ほど揺れにくい');
-    if(i===P&&!early0)notes.push('出発日の朝もこの起床時刻と光の当て方を続ける');
+    if(S===0)notes.push('まだ時刻はずらしません。毎日同じ時刻に起きて、リズムを整えておきましょう。');
+    else if(Sp===0)notes.push(dir>0?`今日から早めていきます。${fmt(W-dir*S)}に起きて、すぐに外の光を浴びましょう。`:`今日から遅らせていきます。夜は明るく過ごして${fmt(B-dir*S)}に寝て、朝はサングラスをかけましょう。`);
+    if(i===1&&L[0].by==='air')notes.push('これから予約するなら、主翼の上あたりの席がおすすめです。大きな機体や朝の便ほど揺れにくくなります。');
+    if(i===P&&!early0)notes.push('出発日の朝も、同じ時刻に起きて同じように光を浴びましょう。');
     const d=addDays(t0.depDate,-(P-i+1)-(t0.depMin<300?1:0));   // 深夜の便は、前の日の夜に家を出るので1日前にそろえる
    
     pw+=S-Sp;pf+=(S-Sp)*did(d);
@@ -1041,13 +1041,13 @@ function planIntl(st){
   const homeDay=(d,o)=>makeDay({date:md(d),iso:isoD(d),zone:home.zone,city:home,tz:home.name+'時刻',...o});
   if(!moved){pre.length=0;
     pre.push(homeDay(addDays(leave,-1),{tag:'出発1日前',dir:0,cbt:CBT0,pb:B,wake:W,bed:ev0?ev0.bed:B,noBed:ev0&&ev0.none?'移動中':undefined,
-      notes:early0?[]:['いつもどおりに過ごし、いつもの時刻に寝る。出発前に時刻はずらさない']}))}
+      notes:early0?[]:['いつもどおりに過ごして、いつもの時刻に寝ましょう。出発前に時刻をずらす必要はありません。']}))}
   if(early0)pre[pre.length-1].notes.unshift({w:1,t:eveTxt(ev0,t0)});
   const dayO=homeDay(leave,{tag:'出発日',dir:o0.T>=15?dir:0,cbt:CBT0-dir*So*PRE_GAIN*pr,pb:B-dir*So,wake:early0?need0:W-dir*So,bed:B-dir*So,
     blank:nightO?[[t0.depMin,early0?need0:W-dir*So]]:[[0,early0?need0:W-dir*So],[t0.depMin,M]],noEx:nightO?undefined:[[Math.max(0,t0.depMin-lead0),t0.depMin]],
-    notes:[`${fmt(t0.depMin)} 出発（${t0.tc.name}へ）`,'ナッツなど持ち運べる食べ物を用意すると、現地の食事時刻を守りやすい']});
+    notes:[`${fmt(t0.depMin)} 出発（${t0.tc.name}へ）`,'ナッツのような持ち運べる食べ物があると、現地の時刻に合わせて食べやすくなります。']});
   dayO.dep=t0.depMin;dayO.noBed='移動中';dayO._pre=true;if(!nightO)dayO.travel=[[t0.depMin,M]];
-  pre[0].notes.push('出発までの3日は、睡眠を削らない。寝不足のまま乗ると、着いてからがつらい');
+  pre[0].notes.push('出発までの3日は、睡眠を削らないようにしましょう。寝不足のまま乗ると、着いてからがつらくなります。');
   pre.push(dayO);
   groups.push({title:`出発前（${home.name}の時刻）`,days:pre});
   Bz+=dir*o0.gain;
@@ -1086,30 +1086,30 @@ function planIntl(st){
       if(!last&&synced&&!isArr&&!isDep&&!isEve){if(syncedShown)continue;syncedShown=true}
       const cbt=CBT0+(Lz-Bz),dd=synced?0:dir;
       const notes=[];let nap=[];const blank=[];
-      if(isArr){blank.push([0,t.arrMin]);notes.push(`${fmt(t.arrMin)} ${name}に到着。ここから現地の時刻で食べて寝る`);
-        if(i>0&&Rarr>clockDiff+60)notes.push({w:1,t:`前の土地のずれが残ったまま到着。${t.fc.name}との時差は${hrs(clockDiff)}だが、体は${hrs(Rarr)}ずれている`});
-        else if(i>0&&Rarr+60<clockDiff)notes.push(`${t.fc.name}に合わせきらなかった分、${name}とのずれは${hrs(Rarr)}で済む`);
+      if(isArr){blank.push([0,t.arrMin]);notes.push(`${fmt(t.arrMin)} ${name}に到着します。ここからは現地の時刻に合わせて食べて、寝ましょう。`);
+        if(i>0&&Rarr>clockDiff+60)notes.push({w:1,t:`前の土地のずれが残ったまま到着します。${t.fc.name}との時差は${hrs(clockDiff)}ですが、体は${hrs(Rarr)}ずれています。`});
+        else if(i>0&&Rarr+60<clockDiff)notes.push(`${t.fc.name}に合わせきらなかった分、${name}とのずれは${hrs(Rarr)}で済みます。`);
         if(!last&&stay<=2&&Rarr>=180){const bd=inter(lin(W+180+(Lz-Bz),W+660+(Lz-Bz)),lin(W,B));
-          notes.push(len(bd)>=60?`滞在${stay}泊では合わせきれない。体の昼にあたる ${ivs(bd)} に大事な予定を寄せる`:`滞在${stay}泊では合わせきれない。体の昼が現地の夜にあたるので、大事な予定は動かせるなら別の日に`)}
+          notes.push(len(bd)>=60?`滞在${stay}泊では体が合いきりません。大事な予定は、体が昼のつもりでいる ${ivs(bd)} に入れましょう。`:`滞在${stay}泊では体が合いきりません。体が昼のつもりでいる時間が現地の夜にあたるので、大事な予定は、できれば別の日にしましょう。`)}
       }
       if(isDep&&night)blank.push([nxt.depMin,W]);
       if(isDep&&!night){blank.push([nxt.depMin,M]);blank.push([0,wk])}
       if(isEve)notes.push({w:1,t:eveTxt(evS,nxt)});
-      if(!synced&&R>=180){nap=lin(W+360,W+380);notes.push('日中に眠ければ13時台に20分だけ仮眠。夕方以降は寝ない')}
-      if(R>=120)notes.push({w:1,t:'体のずれが2時間以上残る日。大事な交渉・発表・運転はできれば避ける'});
-      if(R>=120&&!isDep)notes.push('満腹を感じにくく、食べすぎやすい時期。食事は腹八分で');
-      if(!synced)notes.push(`体はまだ${hrs(R)}${dir>0?'遅れて':'先に'}いる`);
-      else if(!isDep)notes.push(last?'体が現地の時刻に合った。これからは毎日同じ時刻に起きて、朝の光を浴びれば保てる':`${name}の時刻に体が合った。出発まで起きる時刻と朝の光をそろえておく`);
-      if(isArr&&last&&t.tc.name===home.name&&Rarr>=180)notes.push('帰ってから1〜2日は予定を詰めない。眠りが戻っても、内臓などの時計は遅れて戻る');
-      if(isArr&&!synced)notes.push(dir>0?`寝付けなくても${name}の時刻に横になって暗くする`:'夕方の眠気は外を歩いてやり過ごす');
-      if(k===(morningArr?-1:1)&&!synced)notes.push(`早く目が覚めても間食は控え、${fmt(W+30)}の朝食を待つ。コーヒーも朝食と一緒に。空腹でなくても少し食べる。卵・納豆・ヨーグルトなどタンパク質も`);
+      if(!synced&&R>=180){nap=lin(W+360,W+380);if(!isArr||t.arrMin<=W+330)notes.push('日中に眠くなったら、13時台に20分だけ昼寝しましょう。夕方からは寝ないようにしてください。')}
+      if(R>=120)notes.push({w:1,t:'体のずれが2時間以上残っている日です。大事な交渉や発表、運転は、できれば避けてください。'});
+      if(R>=120&&!isDep)notes.push('満腹を感じにくく、食べすぎやすい時期です。食事は腹八分にしましょう。');
+      if(!synced)notes.push(`体はまだ${hrs(R)}${dir>0?'遅れて':'先に進んで'}います。`);
+      else if(!isDep)notes.push(last?'体が現地の時刻に合いました。毎日同じ時刻に起きて朝の光を浴びれば、このまま保てます。':`${name}の時刻に体が合いました。出発までは、同じ時刻に起きて朝の光を浴びましょう。`);
+      if(isArr&&last&&t.tc.name===home.name&&Rarr>=180)notes.push('帰ってから1〜2日は、予定を詰めないようにしましょう。眠りが戻っても、胃腸などの時計は遅れて戻ります。');
+      if(isArr&&!synced)notes.push(dir>0?`寝つけなくても、${name}の時刻に合わせて部屋を暗くし、横になりましょう。`:'夕方に眠くなったら、外を歩いてやり過ごしましょう。');
+      if(k===(morningArr?-1:1)&&!synced)notes.push(`早く目が覚めても間食は控えて、${fmt(W+30)}の朝食まで待ちましょう。コーヒーも朝食と一緒に。お腹が空いていなくても、卵・納豆・ヨーグルトなどを少し食べてください。`);
       if(isDep){notes.push(`${fmt(nxt.depMin)} 出発（${nxt.tc.name}へ）`);
-        if(R>=120)notes.push({w:1,t:`体のずれが${hrs(R)}残ったまま次の移動。このずれは次の土地に持ち越される`});}
+        if(R>=120)notes.push({w:1,t:`体のずれが${hrs(R)}残ったまま次へ移動します。このずれは次の土地に持ち越されます。`});}
       const tag=isArr?'到着日':isDep?'出発日':synced?'体が合った':`${k+1}日目`;
       const r=makeDay({tag,date:md(date),iso:isoD(date),zone:t.tc.zone,city:t.tc,tz:name+'時刻',dir:dd,cbt,pb:B,wake:wk,bed:bd1,noBed:isEve&&evS.none?'移動中':undefined,nap,notes,blank:blank.length?blank:undefined,noEx:isDep&&!night?[[Math.max(0,nxt.depMin-leadOf(nxt)),nxt.depMin]]:undefined});
-      if(!synced&&!isDep&&r.bath!=null)r.notes.push(`${fmt(r.bath)}–${fmt(r.bathEnd)} のあいだに、40〜42℃の湯に10分。湯船がなければ熱めのシャワーを10分`);
-      if(isArr){const cn=climNotes(t,isoD(t.arrDate));r.notes.splice(1,0,...cn.notes);if(t.arrMin>=5*60&&t.arrMin<18*60)r.notes.splice(1,0,'着いた日は、現地の夜まで横にならない。どうしても眠いときは15時前に20分だけ');r.travel=[[Math.max(0,t.arrMin-t.dur),t.arrMin]];r.arr=t.arrMin;
-        if(morningArr&&!synced&&!(isDep&&!night&&t.arrMin+60>nxt.depMin)){const a1=t.arrMin+30;r.meals=[{t:mod(a1),n:a1>=W+240?'昼':'朝'},...r.meals.filter(m=>mod(m.t-W)>=a1-W+150)].filter(m=>!(isDep&&!night)||m.t<nxt.depMin);r.notes.splice(1,0,`着いたら${fmt(a1)}ごろに、空腹でなくても軽く食べる。コーヒーもここで`)}}
+      if(!synced&&!isDep&&r.bath!=null)r.notes.push(`${fmt(r.bath)}–${fmt(r.bathEnd)} のあいだに、40〜42℃のお湯に10分つかりましょう。湯船がなければ、熱めのシャワーを10分浴びてください。`);
+      if(isArr){const cn=climNotes(t,isoD(t.arrDate));r.notes.splice(1,0,...cn.notes);if(t.arrMin>=5*60&&t.arrMin<18*60)r.notes.splice(1,0,'着いた日は、現地の夜まで横にならずに過ごしましょう。'+(t.arrMin<840?'どうしても眠いときは、15時より前に20分だけ眠ってください。':''));r.travel=[[Math.max(0,t.arrMin-t.dur),t.arrMin]];r.arr=t.arrMin;
+        if(morningArr&&!synced&&!(isDep&&!night&&t.arrMin+60>nxt.depMin)){const a1=t.arrMin+30;r.meals=[{t:mod(a1),n:a1>=W+240?'昼':'朝'},...r.meals.filter(m=>mod(m.t-W)>=a1-W+150)].filter(m=>!(isDep&&!night)||m.t<nxt.depMin);r.notes.splice(1,0,`着いたら${fmt(a1)}ごろに、お腹が空いていなくても軽く食べましょう。コーヒーもこのときに。`)}}
       if(isDep){if(!night)r.travel=[...(r.travel||[]),[nxt.depMin,M]];r.dep=nxt.depMin;r.noBed='移動中'}   // 出発後の「寝る」は出さない
       else if(isArr&&t.arrMin>=W&&t.arrMin-W>mod(bd1-W))r.noBed='着いたらすぐ'
       {const cn=climNotes(t,isoD(date));r._gap=cn.gap;r._climate=cn.text||''}
@@ -1119,23 +1119,23 @@ function planIntl(st){
     groups.push({title:last&&t.tc.name===home.name?`${name}に帰着（${name}の時刻）`:`${name}（${name}の時刻）`,days:rows});
     stops.push({name,arr:`${md(t.arrDate)} ${fmt(t.arrMin)}`,adj:Rarr>=15?`${hrs(Rarr)}${dir>0?'進める':'遅らせる'}`:'ほぼ不要',
       stay:last?'—':`${stay}泊`,out:last?(R<15?`約${days}日で合う`:'14日では合わない'):(Rdep>=120?`${hrs(Rdep)}残る`:Rdep>=15?`${hrs(Rdep)}残る`:'合って出発'),
-      warn:!last&&Rdep>=120,ok:okDay?`${md(okDay)}〜`:'滞在中は無理'});
+      warn:!last&&Rdep>=120,ok:okDay?`${md(okDay)}〜`:'滞在中は難しい'});
   }
   const lastStop=stops[stops.length-1];
   const route=[home.name,...L.map(t=>t.tc.name)].join(' → ');
   const summary=[
     ['旅程',`${L.length}区間`,route],
-    ['出発前',o0.pre?`生活を${hrs(o0.pre)}ずらす`:'準備なし',(o0.pre?`${P}日間で。体内時計は約${hrs(o0.gain)}動く`+(o0.morn?'。出発日の朝に間に合う分だけ':o0.capped?'。出発前にずらすのは2時間まで':'')+(early0?`。${mornTxt}`:''):(o0.morn?`出発の時刻が早いので、ずらさない。${mornTxt}`:(o0.T<=120?'2時間以内は現地で合わせる':'準備日数0')+(early0?`。${mornTxt}`:'')))+'。出発までの3日は睡眠を削らない'],
+    ['出発前',o0.pre?`生活を${hrs(o0.pre)}ずらす`:'準備なし',(o0.pre?`${P}日間でずらします。体内時計は約${hrs(o0.gain)}動きます`+(o0.morn?'。出発日の朝に間に合う分だけです':o0.capped?'。出発前にずらすのは2時間までです':'')+(early0?`。${mornTxt}`:''):(o0.morn?`出発の時刻が早いので、ずらしません。${mornTxt}`:(o0.T<=120?'2時間以内なので現地で合わせます':'準備日数は0日です')+(early0?`。${mornTxt}`:'')))+'。出発までの3日は睡眠を削らないようにしましょう'],
     ['最初の調整',stops[0].adj,`${L[0].tc.name}・大事な予定は${stops[0].ok}`],
     [L.length>1?'最後の到着後':'到着後',lastStop.out,`${lastStop.name} ${lastStop.arr} 着`],
   ];
   const carry=stops.filter(s=>s.warn).map(s=>s.name);
   let lead=dir&&o0.T?(o0.k==='adv'
-    ?`最初の${L[0].tc.name}では体内時計を前へ動かす。鍵は「朝の光を浴び、夜の光を避ける」こと。体温最低点より前の光は逆効果なので、到着直後は午前中の光を避ける。`
-    :`最初の${L[0].tc.name}では体内時計を後ろへ動かす。鍵は「夕方〜夜の光を浴び、早朝の光を避ける」こと。到着後しばらくは朝の強い光を避ける。`):'';
-  if(L.length>1)lead+='旅程全体を通して体内時計を追いかけている。前の土地で合いきらないうちに次へ移ると、そのずれも次に持ち越す。';
-  if(carry.length)lead+=`${carry.join('・')}ではずれが2時間以上残ったまま次へ移る。`;
-  if(warn12.length)lead=`${warn12.join('・')}は時差が10〜14時間にあたり、時計を進める力と遅らせる力がぶつかって逆向きに合いやすい。光を浴びる・避ける時間帯を特に守る。`+lead;
+    ?`最初の${L[0].tc.name}では体内時計を早めます。大事なのは、朝の光を浴びて夜の光を避けることです。ただし着いてすぐは、午前中の早い光が逆に働くので、避けて過ごしましょう。`
+    :`最初の${L[0].tc.name}では体内時計を遅らせます。大事なのは、夕方から夜の光を浴びて早朝の光を避けることです。到着後しばらくは、朝の強い光を避けましょう。`):'';
+  if(L.length>1)lead+='旅の全体を通して体内時計を計算しています。前の土地で合いきらないうちに次へ移ると、そのずれも持ち越します。';
+  if(carry.length)lead+=`${carry.join('・')}では、ずれが2時間以上残ったまま次へ移ります。`;
+  if(warn12.length)lead=`${warn12.join('・')}は時差が10〜14時間あり、体が逆の向きに合ってしまいやすい場所です。光を浴びる時間と避ける時間を、特に守りましょう。`+lead;
   return{summary,lead,groups,stops:L.length>1?stops:null};
 }
 
@@ -1144,14 +1144,14 @@ function planEarly(st){
   const B=parseT(st.bed),W=parseT(st.wake),CBT0=cbt0(st,B,W),Wn=parseT(st.eWake);
   const home=city(st.origin);const A=sdiff(W,Wn);const P=+st.ePrep;
   const[y,mo,da]=st.eDate.split('-').map(Number);const day=new Date(Date.UTC(y,mo-1,da));
-  if(A<=0)return{summary:[['前倒し','不要','いつもの起床より早くない']],lead:'いつもの起床より早くないので、調整は不要。',groups:[]};
+  if(A<=0)return{summary:[['前倒し','不要','いつもより早く起きる必要はありません']],lead:'いつもより早く起きる必要がないので、調整はいりません。',groups:[]};
   const pre=Math.min(A,P*60);const days=[];
   const eB=B-Math.min(A,pre+120),eZ=mod(Wn-eB),eNo=eZ<180||eZ>720?'移動中':undefined;   // 前の晩：早く起きる分だけ早く寝る。普段より早めるのは2時間まで
-  const eT=eNo?`明日は${fmt(Wn)}起き。眠る時間がほとんどないので、早めに休み、残りは移動中に眠る`:`明日は${fmt(Wn)}起き。今夜は${fmt(eB)}を目安に寝る`;
+  const eT=eNo?`明日は${fmt(Wn)}起きです。眠る時間がほとんどないので、早めに休んで、残りは移動中に眠りましょう。`:`明日は${fmt(Wn)}起きです。今夜は${fmt(eB)}を目安に寝ましょう。`;
   for(let i=1;i<=P;i++){
     const S=Math.max(0,pre-(P-i)*60),Sp=Math.max(0,pre-(P-i+1)*60);
-    const notes=[S?`起床を${fmt(W-S)}に。起きてすぐカーテンを開け、できれば外へ`:'まだいつもどおり。起床時刻をそろえておく'];
-    if(S)notes.push('夕食を少し早め、夜の照明と画面を落とす。眠くなければ無理に早く寝ない');
+    const notes=[S?`${fmt(W-S)}に起きましょう。すぐにカーテンを開けて、できれば外へ出てください。`:'まだいつもどおりで大丈夫です。起きる時刻だけそろえておきましょう。'];
+    if(S)notes.push('夕食を少し早めにとり、夜は照明と画面を暗くしましょう。眠くなければ、無理に早く寝なくて大丈夫です。');
     if(i===P)notes.push(eT);
     pw+=S-Sp;pf+=(S-Sp)*did(addDays(day,-(P-i+1)));
     days.push(makeDay({tag:`${P-i+1}日前`,date:md(addDays(day,-(P-i+1))),iso:isoD(addDays(day,-(P-i+1))),zone:home.zone,city:home,tz:'',dir:S?1:0,cbt:CBT0-S*PRE_GAIN,pb:B-Sp,wake:W-S,bed:i===P?eB:B-Math.max(0,pre-(P-i-1)*60),noBed:i===P?eNo:undefined,notes}));
@@ -1159,22 +1159,22 @@ function planEarly(st){
   if(!P)days.push(makeDay({tag:'1日前',date:md(addDays(day,-1)),iso:isoD(addDays(day,-1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:B,wake:W,bed:eB,noBed:eNo,notes:[eT]}));
   const tB=Wn+Math.min(mod(B-pre-Wn)||M,Math.max(1080,Math.min(1200,mod(B-120-Wn))));   // 移動日の夜：起きてから18〜20時間で寝る
   const cbt=CBT0-pre*PRE_GAIN*(pw?pf/pw:1),gap=sdiff(Wn,cbt);const tn=[];
-  if(gap<60)tn.push({w:1,t:`起床${fmt(Wn)}は体温最低点（${fmt(cbt)}付近）のすぐ近く＝一日で一番眠い時刻。起きたら照明を全開に、運転は避ける`});
+  if(gap<60)tn.push({w:1,t:`${fmt(Wn)}は、体にとって一日で一番眠い時刻に近い時間です。起きたら照明を全部つけて、運転は避けてください。`});
   const eby=st.eBy||'rail';
-  if(eby==='car')tn.push({w:1,t:'起きてすぐの運転は、体がまだ一番眠い時間帯の近く。出発前に照明を全開にし、2時間ごとに休憩。眠気が来たら止めて、コーヒーを飲んで15〜20分の仮眠'});
-  else tn.push(`起きて90分は明るく。${{rail:'駅のホームや車内の窓側の席',air:'空港の窓際や機内の窓側の席',bus:'停留所や窓側の席',ship:'デッキ'}[eby]}で光を浴びる`);
-  tn.push('移動中は食べ過ぎない。朝食は起きて1時間以内に、軽めでもタンパク質を入れて');
-  if(eby==='rail')tn.push('寝不足の朝は音や人混みで消耗しやすい。ノイズキャンセリングのイヤホンが役立つ');
-  if(eby==='bus')tn.push('酔いやすい人は前のほうの席で遠くを見る。スマホや読書は避ける');
-  if(eby==='ship')tn.push('乗る1〜2時間前に軽食を腹八分で。船の中央・低いデッキで過ごす');
-  tn.push(`カフェインは起床後に。${fmt(tB-480)}以降は控える`);
-  tn.push('眠気が来たら12〜14時に20分だけ仮眠');
-  tn.push(`今夜は ${fmt(tB)} を目安に、早めに寝る`);
+  if(eby==='car')tn.push({w:1,t:'起きてすぐは、体がまだとても眠い時間です。出発前に照明を全部つけて目を覚まし、2時間ごとに休憩しましょう。運転中に眠くなったら車を止めて、コーヒーを飲んで15〜20分眠ってください。'});
+  else tn.push(`起きて90分は明るく過ごしましょう。${{rail:'駅のホームや車内の窓側の席',air:'空港の窓際や機内の窓側の席',bus:'停留所や窓側の席',ship:'デッキ'}[eby]}で光を浴びられます。`);
+  tn.push('朝食は起きて1時間以内に、軽めでも卵やヨーグルトなどのタンパク質を入れましょう。移動中は食べ過ぎないようにしてください。');
+  if(eby==='rail')tn.push('寝不足の朝は、音や人混みで疲れやすくなります。ノイズキャンセリングのイヤホンが役立ちます。');
+  if(eby==='bus')tn.push('酔いやすい方は、前のほうの席で遠くを見ましょう。スマホや読書は避けてください。');
+  if(eby==='ship')tn.push('乗る1〜2時間前に、軽いものを腹八分で食べておきましょう。船の中では、中央の低いデッキが揺れにくい場所です。');
+  tn.push(`カフェインは起きてから。${fmt(tB-480)}以降は控えましょう。`);
+  tn.push('眠くなったら、12〜14時に20分だけ昼寝しましょう。');
+  tn.push(`今夜は ${fmt(tB)} を目安に、早めに寝ましょう。`);
   const travel=makeDay({tag:'移動日',date:md(day),iso:isoD(day),zone:home.zone,city:home,tz:'',dir:1,cbt,pb:eB,wake:Wn,bed:tB,nap:lin(12*60+30,12*60+50),notes:tn,meals:[{t:Wn+30,n:'朝'},{t:Math.min(W+300,Wn+480),n:'昼'},{t:tB-210,n:'夕'}]});
-  const after=makeDay({tag:'翌日',date:md(addDays(day,1)),iso:isoD(addDays(day,1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:tB,wake:W,bed:B,notes:['いつもの時刻に戻す。遅らせる方向なので戻りは楽','寝不足分は夜を少し長めにとる。昼寝で埋めない']});
+  const after=makeDay({tag:'翌日',date:md(addDays(day,1)),iso:isoD(addDays(day,1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:tB,wake:W,bed:B,notes:['いつもの時刻に戻します。遅らせる向きなので、戻すのは楽です。','寝不足の分は、昼寝ではなく夜に少し長めに眠って取り戻しましょう。']});
   return{
-    summary:[['前倒し幅',hrs(A),`起床 ${fmt(W)} → ${fmt(Wn)}`],['準備',pre?`${hrs(pre)}前倒し`:'準備なし',`${P}日間で`],['当日の不足',A-pre>0?hrs(A-pre):'なし',A-pre>0?'当日は光とカフェインで補う':'体内時計は間に合う']],
-    lead:`早朝出発は「小さな東行き」。体内時計を前に${hrs(A)}動かす必要がある。準備で前倒しするのは寝る時刻ではなく起きる時刻。起きた直後の光が時計を前に引っぱる。`,
+    summary:[['前倒し幅',hrs(A),`起床 ${fmt(W)} → ${fmt(Wn)}`],['準備',pre?`${hrs(pre)}前倒し`:'準備なし',`${P}日間で`],['当日の不足',A-pre>0?hrs(A-pre):'なし',A-pre>0?'当日は光とカフェインで補います':'体内時計は間に合います']],
+    lead:`早朝の出発は、東へ旅するのと同じです。体内時計を${hrs(A)}早める必要があります。早めるのは寝る時刻よりも起きる時刻。起きてすぐの光が、時計を早めてくれます。`,
     groups:[...(days.length?[{title:'準備',days}]:[]),{title:'当日と翌日',days:[travel,after]}]};
 }
 
@@ -1229,34 +1229,34 @@ function planWeekend(st){
   /* 休みの途中で作るなら、最終日の起床もふだんの2時間以内にそろえる（一言の案内と同じにする） */
   const during=bk.today>=bk.s&&bk.today<bk.e,wL=during&&sdiff(eW,W)>120?W+120:eW;
   const lastDay=mk(last,{tag:`${tagOf(last)}（休み最終日）`,dir:move?1:0,cbt:CBT0+drift,pb:eB,wake:wL,bed:b0,notes:[
-    move?`今夜は ${fmt(b0)} を目安に寝る。眠くないのに早く横になっても寝つけないので、無理に早めない`:`今夜はいつもどおり ${fmt(B)} に寝る`,
-    `${fmt(b0-120)} から照明を落とし、画面も暗く。明るい店には寄らない`,
-    `夕食は ${fmt(b0-210)} ごろまでに、軽めに。寝る前の酒は眠りを浅くするので控える`,
-    `明日は ${fmt(W)} に起きる。目覚ましは1回で起きる`]});
+    move?`今夜は ${fmt(b0)} を目安に寝ましょう。眠くないのに早く横になっても寝つけないので、無理に早めなくて大丈夫です。`:`今夜はいつもどおり ${fmt(B)} に寝ましょう。`,
+    `${fmt(b0-120)} から照明を落として、画面も暗くしましょう。明るい店には寄らないほうが寝つきやすくなります。`,
+    `夕食は ${fmt(b0-210)} ごろまでに、軽めにとりましょう。寝る前のお酒は眠りを浅くするので控えてください。`,
+    `明日は ${fmt(W)} に起きます。目覚ましは1回で起きましょう。`]});
   lastDay.cur=sleepSegs(eB,eW,eB);
   days.push(lastDay);
   for(let k=0;k<need;k++){
     const d=addDays(last,k+1),bed=bedOn(k+1),done=k===need-1;
     days.push(mk(d,{tag:k?`休み明け${k+1}日目`:'休み明け',dir:move?1:0,cbt:CBT0+rem(k),pb:k?bedOn(k):b0,wake:W,bed,notes:[
-      k===0?`${fmt(W)} に起きる。眠くても二度寝しない（ここがいちばん効く）`:`今日も ${fmt(W)} に起きる`,
-      '起きて30分以内に外の光を。通勤で歩くあいだも浴びられる',
-      '朝食を起きて1時間以内に。少なくてもよいので時刻を守る。卵・納豆・ヨーグルトなどタンパク質も',
-      'カフェインは午前中だけ。昼寝は15時より前に20分まで',
-      ...(mod(W-bedOn(k))<390?[{w:1,t:`昨夜は約${hrs(Math.round(mod(W-bedOn(k))/30)*30)}しか眠れない計算。昼寝を20分とり、長い運転や大事な判断はできれば避ける`}]:[]),
-      done?`今夜は ${fmt(bed)} に寝る。これで元どおり`:`今夜は ${fmt(bed)} を目安に。少しずつ平日の時刻へ戻す`]}));
+      k===0?`${fmt(W)} に起きましょう。眠くても二度寝しないこと。これがいちばん効きます。`:`今日も ${fmt(W)} に起きましょう。`,
+      '起きて30分以内に、外の光を浴びましょう。通勤で歩く時間でも大丈夫です。',
+      '朝食は起きて1時間以内に。少しでもいいので、時刻を守りましょう。卵・納豆・ヨーグルトなどのタンパク質もとってください。',
+      'カフェインは午前中だけにしましょう。昼寝は15時より前に、20分までにしてください。',
+      ...(mod(W-bedOn(k))<390?[{w:1,t:`昨夜は約${hrs(Math.round(mod(W-bedOn(k))/30)*30)}しか眠れない計算です。昼寝を20分とって、長い運転や大事な判断はできれば避けてください。`}]:[]),
+      done?`今夜は ${fmt(bed)} に寝ましょう。これで元どおりです。`:`今夜は ${fmt(bed)} を目安に寝ましょう。少しずつ平日の時刻に戻していきます。`]}));
   }
   /* 休みの途中で作ったときだけ：残りの休みでずれを広げない一言 */
-  const tip=during?`休みの残りの日は、最終日まで、起きる時刻をいつもの2時間以内（${fmt(W+120)}まで）に。1日崩れても、翌日に戻せば十分。`:'';
-  const lvl=h<1?'軽い':h<2?'要注意':'大きい';
+  const tip=during?`最終日までは、いつもより2時間遅い${fmt(W+120)}までに起きましょう。1日崩れても、次の日に戻せば十分です。`:'';
+  const lvl=h<1?'小さめ':h<2?'やや大きめ':'大きめ';
   const range=`${md(bk.s)}〜${md(bk.e)}`;
   return{
     summary:[
       ['調整する休日',n>=3?`${n}連休`:'週末',`${range}`],
-      ['休日のずれ',drift>=15?hrs(drift):'ほぼなし',drift>=15?`体内時計が後ろへずれた・${lvl}`:'平日とほぼ同じ'],
-      ['時差にたとえると',twin?`${twin}へ行ったのと同じ`:'ほぼなし',twin?'戻すのは東へ飛ぶのと同じ向き':'そのままで大丈夫'],
-      ['元に戻るまで',`休み明け${need}日目`,`${md(last)}の夜は ${fmt(b0)} を目安に寝る`],
+      ['休日のずれ',drift>=15?hrs(drift):'ほぼなし',drift>=15?`体内時計の遅れは${lvl}です`:'平日とほぼ同じです'],
+      ['時差にたとえると',twin?`${twin}へ行ったのと同じです`:'ほぼなし',twin?'戻すのは、東へ飛ぶのと同じ向きです':'そのままで大丈夫です'],
+      ['元に戻るまで',`休み明け${need}日目`,`${md(last)}の夜は ${fmt(b0)} を目安に寝ましょう`],
     ],
-    tip,lead:tip+(move?`休みの夜更かしと寝坊で、体内時計は${hrs(drift)}後ろへずれている。戻すのは東へ飛ぶのと同じ向きで、鍵は「休み明けの朝、決まった時刻に起きて、すぐ外の光を浴びる」こと。早く寝ようとするより、早く起きて光を浴びるほうが速く戻る。1日に約1時間ずつ戻る。`:'今回のずれは小さい。休み明けもいつもの時刻に起きて、朝の光を浴びれば十分。'),
+    tip,lead:tip+(move?`休みの夜更かしと寝坊で、体内時計は${hrs(drift)}後ろへずれています。休み明けの朝は、決まった時刻に起きて、すぐに外の光を浴びましょう。早く寝ようとするより、そのほうが早く戻ります。戻るのは1日に約1時間ずつです。`:'今回のずれは小さめです。休み明けもいつもの時刻に起きて、朝の光を浴びれば十分です。'),
     groups:[{title:`${n>=3?n+'連休':'週末'}のあと（${range}）`,days}],weekend:true};
 }
 
@@ -1395,8 +1395,8 @@ let pushId=null,pushTimer=null,deferredInstall=null;
 try{pushId=localStorage.getItem('jisa-push-id')}catch(e){}
 function pushEvents(groups){
   return eventsFor(groups).map(e=>{const s=e.startTime.slice(11,16),t=e.endTime.slice(11,16),kind=e.summary.replace('時差ほどき｜','');
-    const body=kind==='入浴'?`${s}–${t}のあいだに入浴。40〜42℃の湯に10分（なければ熱めのシャワー）`:kind==='就寝'?`${s}に就寝。照明を落として準備を`:kind==='光を避ける'?`${s}–${t}。サングラスか、照明を暗めに`
-      :kind==='照明で光を浴びる'?`${s}–${t}。外は暗いので照明を全開に`:`${s}–${t}。外に出て光を浴びる`;
+    const body=kind==='入浴'?`${s}–${t}のあいだに、40〜42℃のお湯に10分つかりましょう`:kind==='就寝'?`${s}に寝る予定です。照明を落として準備しましょう`:kind==='光を避ける'?`${s}–${t}。外ではサングラス、部屋は暗めに過ごしましょう`
+      :kind==='照明で光を浴びる'?`${s}–${t}。外は暗いので、部屋の照明を全部つけましょう`:`${s}–${t}。外に出て光を浴びましょう`;
     return{at:localToUtc(e.startTime,e.timeZone)-e.rem*6e4,title:kind,body,tag:kind}}).filter(x=>x.at>Date.now()-6e4);
 }
 function u8(b64){const s=b64.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b64.length+3)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
@@ -1447,9 +1447,9 @@ function pushUI(){
   $('installBtn').hidden=!(deferredInstall&&!STANDALONE);
   if(!can&&!iosNeedsInstall)pushMsg('このブラウザは通知に対応していません。下のカレンダー用ファイルを使ってください',true);
 }
-const CAL_HINT=IS_IOS?'保存したファイルを開いて「すべてを追加」。iPhoneのカレンダーに入る。'
-  :IS_ANDROID?'保存したファイルを開き、Googleカレンダーで追加する。'
-  :'カレンダーアプリで開くか、Googleカレンダーなら「設定 → インポートとエクスポート」で取り込む。';
+const CAL_HINT=IS_IOS?'保存したファイルを開いて「すべてを追加」を押すと、iPhoneのカレンダーに入ります。'
+  :IS_ANDROID?'保存したファイルを開いて、Googleカレンダーに追加してください。'
+  :'カレンダーアプリで開くか、Googleカレンダーなら「設定 → インポートとエクスポート」で取り込んでください。';
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
@@ -1469,7 +1469,7 @@ function renderLegs(){
     <div class="leghead"><b>移動${i+1}</b><span class="from"></span>${legs.length>1?`<button type="button" class="x" data-del="${i}" aria-label="移動${i+1}を削除">×</button>`:''}</div>
     <label>行き先<select id="leg${i}_to" data-k="to">${CITY_OPTS}</select></label>
     <div class="row2"><label>移動手段<select id="leg${i}_by" data-k="by">${MODE_OPTS}</select></label>
-    <label>移動時間（乗継込み）<input type="number" title="行き先と移動手段から目安が入る。実際の時間に直す。空にすると目安に戻る" id="leg${i}_hours" data-k="hours" min="0.5" max="72" step="0.5"></label></div>
+    <label>移動時間（乗継込み）<input type="number" title="行き先と移動手段から目安が入ります。実際の時間に直してください。空にすると目安に戻ります" id="leg${i}_hours" data-k="hours" min="0.5" max="72" step="0.5"></label></div>
     <div class="row2"><label>出発日（現地）<input type="date" id="leg${i}_date" data-k="date"></label>
     <label>出発時刻（現地）<input type="time" id="leg${i}_time" data-k="time" step="300"></label></div></div>`).join('');
   legs.forEach((l,i)=>{if(!MODE[l.by])l.by='air';['to','by','hours','date','time'].forEach(k=>{$(`leg${i}_${k}`).value=l[k]})});
@@ -1506,7 +1506,7 @@ function init(){
   $('f').addEventListener('input',render);$('f').addEventListener('change',render);$('f').addEventListener('submit',e=>e.preventDefault());
   $('calBtn').addEventListener('click',calAdd);
   if(!IN_CLAUDE){
-    $('calInfo').textContent=PUSH_API?'カレンダーにも入れたい場合は、予定ファイルを保存する。':'「光を浴びる」「光を避ける」「就寝」を通知付きの予定ファイルにする。';
+    $('calInfo').textContent=PUSH_API?'カレンダーにも入れたいときは、予定ファイルを保存してください。':'「光を浴びる」「光を避ける」「就寝」を、通知付きの予定ファイルにします。';
     if(PUSH_API)$('calBtn').className='ghost';
     $('calHow').textContent=CAL_HINT;$('calHow').hidden=false;
     if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1522,9 +1522,9 @@ init();
 (function(){
 const KIND={sleep:{n:'就寝',c:'#2F7F92'},seek:{n:'外で光を浴びる',c:'#EDB51C'},seekIn:{n:'明るい部屋で過ごす',c:'#C99A2E'},avoid:{n:'暗めに過ごす',c:'repeating-linear-gradient(45deg,#6F746C 0 1px,transparent 1px 2.5px)'},
   meal:{n:'食事',c:'#2F9E68'},ex:{n:'運動・早歩き',c:'#A6A45A'},walk:{n:'軽い散歩',c:'#A6A45A'},bath:{n:'入浴',c:'#E88C87'},nap:{n:'昼寝（20分だけ）',c:'#7FA9B5'},arr:{n:'到着',c:'#2c716e'},dep:{n:'出発',c:'#2c716e'}};
-const TIP={seekIn:'外は暗い時間。照明を全開に。光療法の機器があれば使う。',
-  avoid:'サングラスか、照明を暖色で暗めに。明るい店に寄らない。',meal:'空腹でなくても、この時刻に少し食べる。内臓の時計を合わせる。',ex:'早歩きでもよい。時計を動かす向きに効く時間帯。',
-  walk:'今日は回復を優先。息が上がらない程度の散歩で、時計を動かす時間帯に体を動かす。',bath:'40〜42℃の湯に10分。湯船がなければ熱めのシャワーを10分。',sleep:'照明を落として横になる。眠れなくても暗くして過ごす。'};
+const TIP={seekIn:'外が暗い時間なので、部屋の照明を全部つけましょう。光療法の機器があれば使ってください。',
+  avoid:'外ではサングラスをかけ、部屋の照明は暖色で暗めにしましょう。明るい店には寄らないほうが安心です。',meal:'お腹が空いていなくても、この時刻に少し食べましょう。胃腸の時計が合っていきます。',ex:'早歩きでも十分です。この時間に体を動かすと、体内時計が合いやすくなります。',
+  walk:'今日は体を休めるのが先です。息が上がらないくらいの散歩にしておきましょう。',bath:'40〜42℃のお湯に10分つかりましょう。湯船がなければ、熱めのシャワーを10分浴びてください。',sleep:'照明を落として横になりましょう。眠れなくても、暗くして過ごせば大丈夫です。'};
 let rows=[],flights=[],t0=0,t1=0,nowUtc=Date.now(),started=false,scrubbing=false;
 const el=id=>document.getElementById(id);
 const val=id=>el(id).value;
@@ -1713,10 +1713,10 @@ function render(){
   const cmp=cmp0+(more?`<div class="more" hidden>${more}</div>`:'');
   if(r0._home){
     el('gClock').innerHTML=`<small>体内時計</small><b>${est.dMeas==null?'いつもどおり':dd<30?'いつもどおり':'いつもより'+hrs(dd)+(est.d<0?'早い':'遅い')}</b>
-      <div class="sub">${est.dMeas==null?'計画のない日は、いつもの生活時間で':'測った数字から'}</div>`;
+      <div class="sub">${est.dMeas==null?'計画のない日は、いつもの生活時間で':'スマートウォッチ・リングの数字から'}</div>`;
   }else if(isPrep(r0)){
     el('gClock').innerHTML=`<small>出発前の準備</small><b style="color:var(--paper-ink)">${dd<15?'まだ動かさない':hrs(dd)+(est.d<0?'前へ':'後ろへ')}</b>
-      <div class="t-bar"><i style="width:${Math.min(100,dd/240*100)}%;background:#161512"></i></div><div class="sub">${est.dMeas==null?'家の時刻から、体内時計をここまで動かす':`${est.src}では ${hrs(Math.abs(est.dMeas))}`}</div>`;
+      <div class="t-bar"><i style="width:${Math.min(100,dd/240*100)}%;background:#161512"></i></div><div class="sub">${est.dMeas==null?'家の時刻から、体内時計をここまで動かします':`${est.src}では ${hrs(Math.abs(est.dMeas))}`}</div>`;
   }else{
     el('gClock').innerHTML=`<small>時計のずれ${more?' <span class="i">ⓘ</span>':''}</small><b style="color:${dd<60?'#22382A':'var(--paper-ink)'}">${dd<15?'合っている':'あと'+hrs(dd)}</b>
       <div class="t-bar"><i style="width:${Math.min(100,dd/Math.max(tot,1)*100)}%;background:${dd<60?'#2F4A35':'#161512'}"></i></div><div class="sub">${cmp}</div>`;
@@ -1728,9 +1728,9 @@ function render(){
   if(lastMiss){const g=(lastPlan.groups||[]).find(g=>g.days.includes(r0)),end=mode==='weekend'&&g?g.days[g.days.length-1]:g&&g.days.find(x=>x.tag==='体が合った');
     alerts.push(`<!--ok-->昨日できなかった分は、今日からの予定に組み込みました。${end?`${mode==='weekend'?'元に戻るのは':'体が合うのは'} ${end.date} の見込みです。`:''}`)}
   if(sl&&sl.very)alerts.push(`昨夜の睡眠は約${hrs(Math.round(sl.len/30)*30)}。${r._nap?'昼寝を20分とり、':''}長い運転や大事な判断はできれば避けてください。`);
-  if(est.opposite)alerts.push(`${est.src}では、体内時計が予定と逆の向きに動いている可能性があります。光を浴びる・避ける時間帯を特に守り、明日の朝もう一度確かめます。`);
-  if(rec.respAlert)alerts.push('夜の呼吸数がいつもより毎分3回以上多い。体調を崩す前触れのことがあります。今日は予定を減らして休み、熱やだるさがあれば医療機関に相談を。');
-  if(!isPrep(r0)&&!r0._home&&dd<60&&rec.lv!=null&&rec.lv>=2)alerts.push('時計のずれが1時間以内で、回復度もいつもの範囲。この状態が明日も続けば着地です。');
+  if(est.opposite)alerts.push(`${est.src}では、体内時計が予定と逆の向きに動いている可能性があります。光を浴びる・避ける時間帯を特に守って、明日の朝もう一度確かめましょう。`);
+  if(rec.respAlert)alerts.push('夜の呼吸数が、いつもより毎分3回以上多くなっています。体調を崩す前触れのことがあるので、今日は予定を減らして休みましょう。熱やだるさがあれば、医療機関に相談してください。');
+  if(!isPrep(r0)&&!r0._home&&dd<60&&rec.lv!=null&&rec.lv>=2)alerts.push('時計のずれは1時間以内で、回復度もいつもの範囲です。明日も続けば、着地です。');
   el('tAlert').innerHTML=alerts.map(a=>`<div class="t-alert"${a.includes('着地')||a.startsWith('<!--ok-->')?' style="border-left-color:#2c716e;color:#2c716e"':''}>${a}</div>`).join('');
   {window.ZEN_GROW=0;
    const inAvoid=(r.avoid||[]).some(([a,b])=>lp.min>=a&&lp.min<b)||(r.sleep||[]).some(([a,b])=>lp.min>=a&&lp.min<b);document.getElementById('app').classList.toggle('dusk',inAvoid);}
@@ -1739,7 +1739,7 @@ function render(){
   const act=items.filter(x=>!['arr','dep'].includes(x.k));
   const cur=act.find(x=>x.e&&x.s<=nowUtc&&x.e>nowUtc&&['seek','seekIn','avoid','ex','walk','bath'].includes(x.k));const nxt=act.find(x=>x.s>nowUtc);const it=cur||nxt;
   const name=x=>x.label||KIND[x.k].n;
-  const tip=x=>x.k==='seek'?`外に出る。${r.lightTxt||'晴れなら15分、曇りなら30分'}。曇りでも室内よりずっと明るい。`:x.k==='bath'?(r.bathShower?'暑い土地なので、湯船より10分のシャワーで十分。上がったら照明を落としていく。':'就寝の2時間前〜1時間前のどこかで、40〜42℃の湯に10分。湯船がなければ熱めのシャワーを10分。上がったら照明を落としていく。'):TIP[x.k];
+  const tip=x=>x.k==='seek'?`外に出ましょう。${r.lightTxt||'晴れなら15分、曇りなら30分'}が目安です。曇りでも室内よりずっと明るいです。`:x.k==='bath'?(r.bathShower?'暑い土地なので、10分のシャワーで十分です。上がったら、少しずつ照明を落としましょう。':'就寝の2時間前〜1時間前のどこかで、40〜42℃のお湯に10分つかりましょう。湯船がなければ、熱めのシャワーを10分浴びてください。上がったら、少しずつ照明を落としましょう。'):TIP[x.k];
   const nx=el('tNext');nx.className='t-next'+(cur?' now':'');
   nx.innerHTML=it?`<small>${cur?'いま':'次にやること'}</small><div class="what"><b>${name(it)}</b><span>${tl(it.s)}${it.e?'–'+tl(it.e):''}</span></div><div class="left">${cur?left(it.e-nowUtc)+'まで':left(it.s-nowUtc)}</div>${tip(it)?`<div class="tip">${tip(it)}</div>`:''}`:'<small>次にやること</small><div class="what"><b>今日の予定は終わり</b></div>';
   el('tList').innerHTML=`<h4>今日の予定（${est.src||rec.lv!=null||lastMiss?'今朝の答えで調整':'移動の予定から計算'}）</h4>`+items.map(x=>`<div class="t-row${(x.e||x.s)<nowUtc?' past':''}"><span class="tm">${tl(x.s)}${x.e?'–'+tl(x.e):''}</span><i style="background:${KIND[x.k].c}"></i><span>${name(x)}${x.note?`<em>${x.note}</em>`:''}</span></div>`).join('')
@@ -1775,7 +1775,7 @@ function dvItems(r){
   const rng=(s,e)=>`${fmt(s)}–${fmt(e)}`;
   if(r.flight){
     const f=r.sleep.length||r.seek.length||r.avoid.length||r.meals.length;
-    add(-1,fmt(r.from),'dep','出発',`${r.depAt}${f?'':'。短い移動なので、いつもどおりに。水分はこまめに'}`);
+    add(-1,fmt(r.from),'dep','出発',`${r.depAt}${f?'':'。短い移動なので、いつもどおりで大丈夫です。水分はこまめにとりましょう'}`);
     add(M*3,fmt(r.to),'arr','到着');
     for(const[s,e]of seg(r.sleep))add(rel(s),rng(s,e),'sleep','睡眠','乗り物の中で');
     for(const[s,e]of seg(r.avoid))add(rel(s),rng(s,e),'avoid','暗めに過ごす','窓を閉め、画面も暗く');
@@ -1877,7 +1877,7 @@ function onboard(){
   step(()=>sheet('いつも何時に寝て、<br>何時に起きますか',`<div class="wz-row"><label>就寝<input type="time" id="w_bed" value="${$('bed').value}" step="900"></label><label>起床<input type="time" id="w_wake" value="${$('wake').value}" step="900"></label></div>`,
     {sub:'だいたいの時刻で大丈夫です。',back:false,next:()=>{$('bed').value=val('w_bed')||'23:30';$('wake').value=val('w_wake')||'07:00';step(place)}}));
   function place(){sheet('どこに住んでいますか',`<select id="w_home">${CITY_OPTS}</select>`,{sub:'いちばん近い都市を選んでください。',next:()=>{$('origin').value=val('w_home');syncLegFrom();step(purpose)}});box.querySelector('#w_home').value=$('origin').value}
-  function purpose(){sheet('何を計画しますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻す'],['later','あとで決める','まずは、いつもの一日を見る']]),{next:null});
+  function purpose(){sheet('何を計画しますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻します'],['later','あとで決める','まずは、いつもの一日を見てみます']]),{next:null});
     onChoice(v=>{LS('jisa-onboarded','1');save(read());if(v==='later'){close();showTab('today')}else start(v)})}
 }
 
@@ -1974,14 +1974,14 @@ function planCard(){
   const has=window.PLAN_ON&&lastPlan&&lastPlan.groups&&lastPlan.groups.length;
   $('rowSum').hidden=$('outDays').hidden=$('daysHead').hidden=!has;$('rowNotif').hidden=!has&&!pushId;
   $('stNotif').textContent=IN_CLAUDE||!PUSH_API?'':pushId?'通知オン':'通知オフ';$('stHabit').textContent=`${$('bed').value}–${$('wake').value}・${$('origin').value}`;
-  if(!has){c.innerHTML=`<small>計画</small><b>まだ計画はありません</b>${choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻す']])}`;
+  if(!has){c.innerHTML=`<small>計画</small><b>まだ計画はありません</b>${choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻します']])}`;
     c.querySelectorAll('.wz-choices button').forEach(b=>b.onclick=()=>start(b.dataset.v));return}
   let line='';
   if(mode==='intl')line=[$('origin').value,...legs.map(l=>l.to)].join(' → ')+(legs[0]?`<br><span>${md(new Date(legs[0].date+'T00:00:00Z'))} ${legs[0].time} 発</span>`:'');
   if(mode==='early')line=`${md(new Date($('eDate').value+'T00:00:00Z'))} ${$('eWake').value} 起き・${MODE[$('eBy').value]?MODE[$('eBy').value].n:''}`;
   if(mode==='weekend')line=lastPlan.summary[0][1]+'<br><span>'+lastPlan.summary[0][2]+'</span>';
   c.innerHTML=`<small>${MODE_N[mode]}</small><b>${line}</b><div class="pl-btns"><button type="button" class="ghost" id="plEdit">作り直す</button><button type="button" class="linkbtn" id="plDel">計画を消す</button></div>`;
-  $('plEdit').onclick=()=>{stack=[];step(()=>{sheet('どんな計画を作りますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻す']]),{next:null,back:false});onChoice(v=>start(v))})};
+  $('plEdit').onclick=()=>{stack=[];step(()=>{sheet('どんな計画を作りますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻します']]),{next:null,back:false});onChoice(v=>start(v))})};
   $('plDel').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='もう一度押すと消えます';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='計画を消す'}},4000);return}window.PLAN_ON=false;LS('jisa-plan','0');try{localStorage.removeItem('jisa-log')}catch(e){}try{if(pushId)pushStop()}catch(e){}render();planCard()};
 }
 window.planCard=planCard;
