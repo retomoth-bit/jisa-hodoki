@@ -248,7 +248,8 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--s
 .t-banner{padding:0;border:0;background:none}
 .t-bn{font:inherit;color:var(--t-ink);display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:var(--t-sf);border:1px solid var(--t-line);border-radius:4px;padding:10px 14px;cursor:pointer}
 .t-bn small{font-size:11px;letter-spacing:.1em;color:var(--t-mut);white-space:nowrap}
-.t-bn span{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-bn span{flex:1;min-width:0;font-size:15px}
+#tLive>*{min-width:0}
 .t-bn em{font-style:normal;font-size:12px;color:var(--t-mut);white-space:nowrap}
 
 /* ---------- 計画タブ・設定タブ ---------- */
@@ -623,19 +624,21 @@ function makeDay(o){
   const sleep=lin(o.bed,o.wake);
   let awake=minus([[0,M]],sleep);
   const lp=lightPlan(o.dir,o.cbt,o.wake,o.bed,awake);
-  let meals=o.meals||[{t:o.wake+30,n:'朝'},{t:o.wake+330,n:'昼'},{t:Math.max(o.bed-210,o.wake+600),n:'夕'}];
+  let meals=o.meals||[{t:o.wake+30,n:'朝'},{t:o.wake+330,n:'昼'},{t:o.wake+Math.min(Math.max(mod(o.bed-o.wake)-210,600),mod(o.bed-o.wake)-150),n:'夕'}];
   meals=meals.map(m=>({t:mod(m.t),n:m.n}));
   const r={...o,sleep,seek:lp.seek,avoid:lp.avoid,meals,nap:o.nap||[]};
   if(o.blank){for(const k of['sleep','seek','avoid','nap'])r[k]=minus(r[k],o.blank);r.meals=r.meals.filter(m=>!o.blank.some(([s,e])=>m.t>=s&&m.t<e))}
   /* 運動：身体時刻で朝と昼過ぎは前進、夜は遅延（体温最低点からの相対位置で置く） */
   let ex=o.dir>0?[...lin(o.cbt+150,o.cbt+210),...lin(o.cbt+510,o.cbt+630)]:o.dir<0?lin(o.cbt-540,o.cbt-360):[];
-  ex=minus(inter(ex,awake),lin(o.bed-60,o.bed));if(o.blank)ex=minus(ex,o.blank);
+  ex=minus(inter(ex,awake),lin(o.bed-120,o.bed));if(o.blank)ex=minus(ex,o.blank);
+  if(o.noEx)ex=minus(ex,o.noEx);
   r.ex=ex.filter(([a,b])=>b-a>=30);
   r.seekOut=r.seek;r.seekIn=[];
   if(o.city&&o.iso){const day=sunTimes(o.iso,o.city);
     r.seekOut=inter(r.seek,day);r.seekIn=minus(r.seek,day);const avDay=inter(r.avoid,day);
     if(len(r.seekIn)<30&&len(r.seekOut)>=len(r.seekIn)){r.seekOut=r.seek;r.seekIn=[]}else if(len(r.seekOut)<30){r.seekIn=r.seek;r.seekOut=[]}
     const extra=[];
+    if(len(r.seekOut)>=30)extra.push(`${ivs(r.seekOut)} の光は目から入る。日陰や曇りの屋外でも足りるので、まぶしければ日陰で。この時間はサングラスを外し、太陽は直接見ない`);
     if(len(r.seekIn)>=30)extra.push(`${ivs(r.seekIn)} は外が暗い。照明を全開に（光療法ライトがあれば使う）`);
     if(len(r.seekOut)>=30&&len(r.seekIn)>=30)extra.push(`${ivs(r.seekOut)} は外に出て浴びる`);
     if(len(avDay)>=30)extra.push(`${ivs(avDay)} は外が明るい。外に出るならサングラス`);
@@ -648,7 +651,7 @@ function makeDay(o){
    const rel=x=>sdiff(x,o.bed);let st=-120;
    for(const[,e]of(r.seek||[])){const q=rel(e);if(q>st&&q<=-60)st=q}
    const t=mod(o.bed+st),te=mod(o.bed-60);
-   const blocked=o.flight||(o.blank||[]).some(([s,e])=>t>=s&&t<e);r.bath=blocked?null:t;r.bathEnd=blocked?null:te;
+   const bseg=lin(t,te),blocked=o.flight||[...(o.blank||[]),...(o.noEx||[])].some(([s,e])=>bseg.some(([a,b])=>Math.min(b,e)>Math.max(a,s)));r.bath=blocked?null:t;r.bathEnd=blocked?null:te;
    const cl=o.city&&o.iso?clim(o.city.name,o.iso):null;r.bathShower=!!(cl&&cl[0]>=30)}
   const cEnd=o.bed-480;r.caff=sdiff(cEnd,o.wake)>60?fmt(cEnd)+'まで':'控える';
   r.sleepTxt=`${fmt(o.bed)} → 翌${fmt(o.nextWake??o.wake)}`;
@@ -910,6 +913,18 @@ function planIntl(st){
   const o0=choose(sdiff(L[0].offD-Bz,0),P);let dir=o0.k==='adv'?1:-1;
   /* 暮らしの上限：出発前にずらすのは2時間まで。残りは到着後に合わせる */
   const PRE_CAP=120;
+  /* 出発日の朝：家を出る支度と移動の余裕（飛行機3時間半・船2時間半・ほか1時間半）から、起きる時刻の上限を出す */
+  const leadOf=l=>({air:210,ship:150})[l.by]||90;
+  const lead0=leadOf(L[0]),need0=L[0].depMin>=300?mod(L[0].depMin-lead0):null;
+  /* 後ろへずらす準備は、当日の朝に間に合う分まで。30分未満なら準備しない */
+  const room0=need0!=null&&dir<0?(L[0].depMin-lead0<W+30?0:L[0].depMin-lead0-W):M;
+  o0.morn=o0.pre>0&&room0<Math.min(o0.pre,PRE_CAP);
+  if(o0.morn){o0.pre=Math.floor(room0/5)*5;o0.gain=Math.round(o0.pre*PRE_GAIN/5)*5;o0.post=Math.ceil((o0.T-o0.gain)/o0.rate.post)}
+  const early0=need0!=null&&L[0].depMin-lead0<W-(dir>0?Math.min(o0.pre,PRE_CAP):0);
+  const eveOf=(l,w,b)=>{if(l.depMin<300)return null;const n=l.depMin-leadOf(l);if(n>=w)return null;const bed=b-Math.min(120,w-n),z=mod(n-bed);return{need:n,bed,none:z<180||z>720}};
+  const eveTxt=(e,l)=>e.none?`明日は${fmt(l.depMin)}発で、眠る時間がほとんどない。早めに休み、残りは移動中に眠る。${fmt(e.need)}には起きる`:`明日は${fmt(l.depMin)}発。今夜は早めに寝て、${fmt(e.need)}までに起きる`;
+  const pre0=Math.min(o0.pre,PRE_CAP),ev0=early0?eveOf(L[0],W-dir*pre0,B-dir*pre0):null;
+  const mornTxt=ev0&&ev0.none?`前の晩は早めに休み、眠れない分は移動中に眠る（${fmt(need0)}には起きる）`:early0?`前の晩は早めに寝て、${fmt(need0)}までに起きる`:'前の晩はふだんどおり眠る';
   o0.capped=o0.pre>PRE_CAP;
   if(o0.capped){o0.pre=Math.round(PRE_CAP/5)*5;o0.gain=Math.round(o0.pre*PRE_GAIN/5)*5;o0.post=Math.ceil((o0.T-o0.gain)/o0.rate.post)}
 
@@ -921,11 +936,25 @@ function planIntl(st){
     if(S===0)notes.push('まだずらさない。起床時刻を毎日そろえて、時計の位置を安定させておく');
     else if(Sp===0)notes.push(dir>0?`今日から前倒し。起床を${fmt(W-dir*S)}に、起きたらすぐ屋外の光`:`今日から後ろ倒し。夜の光で寝る時刻を${fmt(B-dir*S)}へ、朝はサングラス`);
     if(i===1&&L[0].by==='air')notes.push('これから予約するなら、席は主翼の上に。機体が大きいほど、また朝の便ほど揺れにくい');
-    if(i===P)notes.push('出発日の朝もこの起床時刻と光の当て方を続ける。ナッツなど持ち運べる食べ物を用意すると、現地の食事時刻を守りやすい');
-    const d=addDays(t0.depDate,-(P-i+1));
-    pre.push(makeDay({tag:`出発${P-i+1}日前`,date:md(d),iso:isoD(d),zone:home.zone,city:home,tz:home.name+'時刻',dir:S?dir:0,cbt:CBT0-dir*S*PRE_GAIN,pb:B-dir*Sp,wake:W-dir*S,bed:B-dir*S,notes}));
+    if(i===P&&!early0)notes.push('出発日の朝もこの起床時刻と光の当て方を続ける');
+    const d=addDays(t0.depDate,-(P-i+1)-(t0.depMin<300?1:0));   // 深夜の便は、前の日の夜に家を出るので1日前にそろえる
+   
+    pre.push(makeDay({tag:`出発${P-i+1}日前`,date:md(d),iso:isoD(d),zone:home.zone,city:home,tz:home.name+'時刻',dir:S?dir:0,cbt:CBT0-dir*S*PRE_GAIN,pb:B-dir*Sp,wake:W-dir*S,bed:i===P&&ev0?ev0.bed:dir>0?B-(i<P?Math.max(0,o0.pre-(P-i-1)*o0.rate.pre):S):B-dir*S,noBed:i===P&&ev0&&ev0.none?'移動中':undefined,notes}));   // 早める準備では、翌朝早く起きる分だけ前の晩も早く寝る（睡眠は削らない）
   }
-  if(pre.length&&pre.some(r=>r.dir))groups.push({title:`出発前（${home.name}の時刻）`,days:pre});
+  /* 前の日と出発日は、準備の有無にかかわらず必ず出す。深夜の便は、家を出る前の日の夜を出発日とする */
+  const nightO=t0.depMin<300,leave=addDays(t0.depDate,nightO?-1:0),moved=pre.some(r=>r.dir),So=moved?o0.pre:0;
+  const homeDay=(d,o)=>makeDay({date:md(d),iso:isoD(d),zone:home.zone,city:home,tz:home.name+'時刻',...o});
+  if(!moved){pre.length=0;
+    pre.push(homeDay(addDays(leave,-1),{tag:'出発1日前',dir:0,cbt:CBT0,pb:B,wake:W,bed:ev0?ev0.bed:B,noBed:ev0&&ev0.none?'移動中':undefined,
+      notes:early0?[]:['ふだんどおりに過ごし、いつもの時刻に寝る。出発前にはずらさない']}))}
+  if(early0)pre[pre.length-1].notes.unshift({w:1,t:eveTxt(ev0,t0)});
+  const dayO=homeDay(leave,{tag:'出発日',dir:o0.T>=15?dir:0,cbt:CBT0-dir*So*PRE_GAIN,pb:B-dir*So,wake:early0?need0:W-dir*So,bed:B-dir*So,
+    blank:nightO?[[t0.depMin,early0?need0:W-dir*So]]:[[0,early0?need0:W-dir*So],[t0.depMin,M]],noEx:nightO?undefined:[[Math.max(0,t0.depMin-lead0),t0.depMin]],
+    notes:[`${fmt(t0.depMin)} 出発（${t0.tc.name}へ）`,'ナッツなど持ち運べる食べ物を用意すると、現地の食事時刻を守りやすい']});
+  dayO.dep=t0.depMin;dayO.noBed='移動中';dayO._pre=true;if(!nightO)dayO.travel=[[t0.depMin,M]];
+  pre[0].notes.push('出発までの3日は、睡眠を削らない。寝不足のまま乗ると、着いてからがつらい');
+  pre.push(dayO);
+  groups.push({title:`出発前（${home.name}の時刻）`,days:pre});
   Bz+=dir*o0.gain;
 
   const warn12=[];
@@ -950,14 +979,16 @@ function planIntl(st){
     const stay=last?null:dayIdx(nxt.depDate)-dayIdx(t.arrDate);
     const morningArr=t.arrMin>=W&&t.arrMin<W+270;
     const rows=[];let okDay=null,Rdep=null,syncedShown=false,days=0;
-    const maxK=last?14:stay;
+    const night=!last&&stay>0&&nxt.depMin<300;   // 深夜の便：前の日の夜に出るので、その日を出発日にする
+    const maxK=last?14:stay-(night?1:0);
+    const evS=!last&&!night?eveOf(nxt,W,B):null;   // 早い便の前の晩
     for(let k=0;k<=maxK;k++){
       if(k>0){const step=Math.min(rate,R);R-=step;Bz+=dir*step}
-      const date=addDays(t.arrDate,k),isArr=k===0,isDep=!last&&k===stay;
-      if(okDay===null&&R<120)okDay=date;
+      const date=addDays(t.arrDate,k),isArr=k===0,isDep=!last&&k===maxK;
+      if(okDay===null&&R<120&&!(isDep&&!isArr))okDay=date;
       if(isDep)Rdep=R;
-      const synced=R<15;
-      if(!last&&synced&&!isArr&&!isDep){if(syncedShown)continue;syncedShown=true}
+      const synced=R<15,isEve=!!evS&&k===maxK-1,wk=isDep&&!isArr&&evS?evS.need:W,bd1=isEve?evS.bed:B;
+      if(!last&&synced&&!isArr&&!isDep&&!isEve){if(syncedShown)continue;syncedShown=true}
       const cbt=CBT0+(Lz-Bz),dd=synced?0:dir;
       const notes=[];let nap=[];const blank=[];
       if(isArr){blank.push([0,t.arrMin]);notes.push(`${fmt(t.arrMin)} ${name}に到着。ここから現地の時刻で食べて寝る`);
@@ -966,23 +997,28 @@ function planIntl(st){
         if(!last&&stay<=2&&Rarr>=180){const bd=inter(lin(W+180+(Lz-Bz),W+660+(Lz-Bz)),lin(W,B));
           notes.push(len(bd)>=60?`滞在${stay}泊では合わせきれない。体の昼にあたる ${ivs(bd)} に大事な予定を寄せる`:`滞在${stay}泊では合わせきれない。体の昼が現地の夜にあたるので、大事な予定は動かせるなら別の日に`)}
       }
-      if(isDep)blank.push([nxt.depMin,M]);
+      if(isDep&&night)blank.push([nxt.depMin,W]);
+      if(isDep&&!night){blank.push([nxt.depMin,M]);blank.push([0,wk])}
+      if(isEve)notes.push({w:1,t:eveTxt(evS,nxt)});
       if(!synced&&R>=180){nap=lin(W+360,W+380);notes.push('日中に眠ければ13時台に20分だけ仮眠。夕方以降は寝ない')}
       if(R>=120)notes.push({w:1,t:'体のずれが2時間以上残る日。大事な交渉・発表・運転はできれば避ける'});
+      if(R>=120&&!isDep)notes.push('満腹を感じにくく、食べすぎやすい時期。食事は腹八分で');
       if(!synced)notes.push(`体はまだ${hrs(R)}${dir>0?'遅れて':'先に'}いる`);
       else if(!isDep)notes.push(last?'同調完了。以後は普段どおりの起床と朝の光で維持':`${name}に同調。出発まで起床時刻と朝の光をそろえておく`);
+      if(isArr&&last&&t.tc.name===home.name&&Rarr>=180)notes.push('帰ってから1〜2日は予定を詰めない。眠りが戻っても、内臓などの時計は遅れて戻る');
       if(isArr&&!synced)notes.push(dir>0?`寝付けなくても${name}の時刻に横になって暗くする`:'夕方の眠気は外を歩いてやり過ごす');
-      if(k===(morningArr?-1:1)&&!synced)notes.push(`早く目が覚めても間食は控え、${fmt(W+30)}の朝食を待つ。コーヒーも朝食と一緒に。空腹でなくても少し食べる`);
-      if(!synced&&!isDep)notes.push(`寝る1〜2時間前（${fmt(B-90)}ごろ）に40〜42℃の湯に10分。湯船がなければ熱めのシャワーを10分`);
+      if(k===(morningArr?-1:1)&&!synced)notes.push(`早く目が覚めても間食は控え、${fmt(W+30)}の朝食を待つ。コーヒーも朝食と一緒に。空腹でなくても少し食べる。卵・納豆・ヨーグルトなどタンパク質も`);
       if(isDep){notes.push(`${fmt(nxt.depMin)} 出発（${nxt.tc.name}へ）`);
         if(R>=120)notes.push({w:1,t:`体のずれが${hrs(R)}残ったまま次の移動。このずれは次の土地に持ち越される`});}
       const tag=isArr?'到着日':isDep?'出発日':synced?'同調':`${k+1}日目`;
-      const r=makeDay({tag,date:md(date),iso:isoD(date),zone:t.tc.zone,city:t.tc,tz:name+'時刻',dir:dd,cbt,pb:B,wake:W,bed:B,nap,notes,blank:blank.length?blank:undefined});
+      const r=makeDay({tag,date:md(date),iso:isoD(date),zone:t.tc.zone,city:t.tc,tz:name+'時刻',dir:dd,cbt,pb:B,wake:wk,bed:bd1,noBed:isEve&&evS.none?'移動中':undefined,nap,notes,blank:blank.length?blank:undefined,noEx:isDep&&!night?[[Math.max(0,nxt.depMin-leadOf(nxt)),nxt.depMin]]:undefined});
+      if(!synced&&!isDep&&r.bath!=null)r.notes.push(`${fmt(r.bath)}–${fmt(r.bathEnd)} のあいだに、40〜42℃の湯に10分。湯船がなければ熱めのシャワーを10分`);
       if(isArr){const cn=climNotes(t,isoD(t.arrDate));r.notes.splice(1,0,...cn.notes);if(t.arrMin>=5*60&&t.arrMin<18*60)r.notes.splice(1,0,'着いた日は、現地の夜まで横にならない。どうしても眠いときは15時前に20分だけ');r.travel=[[Math.max(0,t.arrMin-t.dur),t.arrMin]];r.arr=t.arrMin;
-        if(morningArr&&!synced){r.meals=[{t:mod(t.arrMin+30),n:'朝'},...r.meals.filter(m=>m.t>t.arrMin+30)];r.notes.splice(1,0,`着いたら${fmt(t.arrMin+30)}ごろに、空腹でなくても朝食を少量。コーヒーもここで`)}}
-      if(isDep){r.travel=[...(r.travel||[]),[nxt.depMin,M]];r.dep=nxt.depMin}
+        if(morningArr&&!synced&&!(isDep&&!night&&t.arrMin+60>nxt.depMin)){const a1=t.arrMin+30;r.meals=[{t:mod(a1),n:a1>=W+240?'昼':'朝'},...r.meals.filter(m=>mod(m.t-W)>=a1-W+150)].filter(m=>!(isDep&&!night)||m.t<nxt.depMin);r.notes.splice(1,0,`着いたら${fmt(a1)}ごろに、空腹でなくても軽く食べる。コーヒーもここで`)}}
+      if(isDep){if(!night)r.travel=[...(r.travel||[]),[nxt.depMin,M]];r.dep=nxt.depMin;r.noBed='移動中'}   // 出発後の「寝る」は出さない
+      else if(isArr&&t.arrMin>=W&&t.arrMin-W>mod(bd1-W))r.noBed='着いたらすぐ'
       {const cn=climNotes(t,isoD(date));r._gap=cn.gap;r._climate=cn.text||''}
-      rows.push(r);days=k;
+      r.arrUtc=t.arrUtc;r.lag=R;rows.push(r);days=k;
       if(last&&synced)break;
     }
     groups.push({title:last&&t.tc.name===home.name?`${name}に帰着（${name}の時刻）`:`${name}（${name}の時刻）`,days:rows});
@@ -994,7 +1030,7 @@ function planIntl(st){
   const route=[home.name,...L.map(t=>t.tc.name)].join(' → ');
   const summary=[
     ['旅程',`${L.length}区間`,route],
-    ['出発前',o0.pre?`生活を${hrs(o0.pre)}ずらす`:'準備なし',o0.pre?`${P}日間で。体内時計は約${hrs(o0.gain)}動く`+(o0.capped?'。出発前にずらすのは2時間まで':''):(o0.T<=120?'2時間以内は現地で合わせる':'準備日数0')],
+    ['出発前',o0.pre?`生活を${hrs(o0.pre)}ずらす`:'準備なし',(o0.pre?`${P}日間で。体内時計は約${hrs(o0.gain)}動く`+(o0.morn?'。出発日の朝に間に合う分だけ':o0.capped?'。出発前にずらすのは2時間まで':'')+(early0?`。${mornTxt}`:''):(o0.morn?`出発の時刻が早いので、ずらさない。${mornTxt}`:(o0.T<=120?'2時間以内は現地で合わせる':'準備日数0')+(early0?`。${mornTxt}`:'')))+'。出発までの3日は睡眠を削らない'],
     ['最初の調整',stops[0].adj,`${L[0].tc.name}・大事な予定は${stops[0].ok}`],
     [L.length>1?'最後の到着後':'到着後',lastStop.out,`${lastStop.name} ${lastStop.arr} 着`],
   ];
@@ -1014,26 +1050,31 @@ function planEarly(st){
   const[y,mo,da]=st.eDate.split('-').map(Number);const day=new Date(Date.UTC(y,mo-1,da));
   if(A<=0)return{summary:[['前倒し','不要','普段より早くない']],lead:'普段の起床より早くないので、調整は不要。',groups:[]};
   const pre=Math.min(A,P*60);const days=[];
+  const eB=B-Math.min(A,pre+120),eZ=mod(Wn-eB),eNo=eZ<180||eZ>720?'移動中':undefined;   // 前の晩：早く起きる分だけ早く寝る。普段より早めるのは2時間まで
+  const eT=eNo?`明日は${fmt(Wn)}起き。眠る時間がほとんどないので、早めに休み、残りは移動中に眠る`:`明日は${fmt(Wn)}起き。今夜は${fmt(eB)}を目安に寝る`;
   for(let i=1;i<=P;i++){
     const S=Math.max(0,pre-(P-i)*60),Sp=Math.max(0,pre-(P-i+1)*60);
     const notes=[S?`起床を${fmt(W-S)}に。起きてすぐカーテンを開け、できれば外へ`:'まだ普段どおり。起床時刻をそろえておく'];
     if(S)notes.push('夕食を少し早め、夜の照明と画面を落とす。眠くなければ無理に早く寝ない');
-    days.push(makeDay({tag:`${P-i+1}日前`,date:md(addDays(day,-(P-i+1))),iso:isoD(addDays(day,-(P-i+1))),zone:home.zone,city:home,tz:'',dir:S?1:0,cbt:CBT0-S*PRE_GAIN,pb:B-Sp,wake:W-S,bed:B-S,notes}));
+    if(i===P)notes.push(eT);
+    days.push(makeDay({tag:`${P-i+1}日前`,date:md(addDays(day,-(P-i+1))),iso:isoD(addDays(day,-(P-i+1))),zone:home.zone,city:home,tz:'',dir:S?1:0,cbt:CBT0-S*PRE_GAIN,pb:B-Sp,wake:W-S,bed:i===P?eB:B-Math.max(0,pre-(P-i-1)*60),noBed:i===P?eNo:undefined,notes}));
   }
+  if(!P)days.push(makeDay({tag:'1日前',date:md(addDays(day,-1)),iso:isoD(addDays(day,-1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:B,wake:W,bed:eB,noBed:eNo,notes:[eT]}));
+  const tB=Wn+Math.min(mod(B-pre-Wn)||M,Math.max(1080,Math.min(1200,mod(B-120-Wn))));   // 移動日の夜：起きてから18〜20時間で寝る
   const cbt=CBT0-pre*PRE_GAIN,gap=sdiff(Wn,cbt);const tn=[];
   if(gap<60)tn.push({w:1,t:`起床${fmt(Wn)}は体温最低点（${fmt(cbt)}付近）のすぐ近く＝一日で一番眠い時刻。起きたら照明を全開に、運転は避ける`});
   const eby=st.eBy||'rail';
   if(eby==='car')tn.push({w:1,t:'起きてすぐの運転は、体がまだ一番眠い時間帯の近く。出発前に照明を全開にし、2時間ごとに休憩。眠気が来たら止めて、コーヒーを飲んで15〜20分の仮眠'});
   else tn.push(`起きて90分は明るく。${{rail:'駅のホームや車内の窓側の席',air:'空港の窓際や機内の窓側の席',bus:'停留所や窓側の席',ship:'デッキ'}[eby]}で光を浴びる`);
-  tn.push('移動中は食べ過ぎない。朝食は起きて1時間以内に、軽めでも時刻を守る');
+  tn.push('移動中は食べ過ぎない。朝食は起きて1時間以内に、軽めでもタンパク質を入れて');
   if(eby==='rail')tn.push('寝不足の朝は音や人混みで消耗しやすい。ノイズキャンセリングのイヤホンが役立つ');
   if(eby==='bus')tn.push('酔いやすい人は前のほうの席で遠くを見る。スマホや読書は避ける');
   if(eby==='ship')tn.push('乗る1〜2時間前に軽食を腹八分で。船の中央・低いデッキで過ごす');
-  tn.push(`カフェインは起床後に。${fmt(B-pre-480)}以降は控える`);
+  tn.push(`カフェインは起床後に。${fmt(tB-480)}以降は控える`);
   tn.push('眠気が来たら12〜14時に20分だけ仮眠');
-  tn.push(`その夜は${fmt(B-pre)}を目安に早めに寝る`);
-  const travel=makeDay({tag:'移動日',date:md(day),iso:isoD(day),zone:home.zone,city:home,tz:'',dir:1,cbt,pb:B-pre,wake:Wn,bed:B-pre,nap:lin(12*60+30,12*60+50),notes:tn,meals:[{t:Wn+30,n:'朝'},{t:W+300,n:'昼'},{t:B-pre-210,n:'夕'}]});
-  const after=makeDay({tag:'翌日',date:md(addDays(day,1)),iso:isoD(addDays(day,1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:B-pre,wake:W,bed:B,notes:['普段の時刻に戻す。遅らせる方向なので戻りは楽','寝不足分は夜を少し長めにとる。昼寝で埋めない']});
+  tn.push(`今夜は ${fmt(tB)} を目安に、早めに寝る`);
+  const travel=makeDay({tag:'移動日',date:md(day),iso:isoD(day),zone:home.zone,city:home,tz:'',dir:1,cbt,pb:eB,wake:Wn,bed:tB,nap:lin(12*60+30,12*60+50),notes:tn,meals:[{t:Wn+30,n:'朝'},{t:Math.min(W+300,Wn+480),n:'昼'},{t:tB-210,n:'夕'}]});
+  const after=makeDay({tag:'翌日',date:md(addDays(day,1)),iso:isoD(addDays(day,1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:tB,wake:W,bed:B,notes:['普段の時刻に戻す。遅らせる方向なので戻りは楽','寝不足分は夜を少し長めにとる。昼寝で埋めない']});
   return{
     summary:[['前倒し幅',hrs(A),`普段${fmt(W)} → ${fmt(Wn)}起き`],['準備',pre?`${hrs(pre)}前倒し`:'準備なし',`${P}日間で`],['当日の不足',A-pre>0?hrs(A-pre):'なし',A-pre>0?'当日は光とカフェインで補う':'体内時計は間に合う']],
     lead:`早朝出発は「小さな東行き」。体内時計を前に${hrs(A)}動かす必要がある。準備で前倒しするのは寝る時刻ではなく起きる時刻。起きた直後の光が時計を前に引っぱる。`,
@@ -1063,13 +1104,13 @@ const holName=(iso,jp)=>jp?jpHolidays(+iso.slice(0,4)).get(iso)||'':'';
 function findBreak(st,home,jp){
   const todayIso=(()=>{const p={};new Intl.DateTimeFormat('en-CA',{timeZone:home.zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return`${p.year}-${p.month}-${p.day}`})();
   const D=iso=>new Date(iso+'T00:00:00Z'),isOff=d=>{const w=d.getUTCDay();return w===0||w===6||!!holName(isoD(d),jp)};
-  if(st.weFrom&&st.weTo&&st.weTo>=st.weFrom)return{s:D(st.weFrom),e:D(st.weTo),manual:true};
+  if(st.weFrom&&st.weTo&&st.weTo>=st.weFrom)return{s:D(st.weFrom),e:D(st.weTo),manual:true,today:D(todayIso)};
   const t=D(todayIso);let e=null;
   if(isOff(t))e=t;else if(isOff(addDays(t,-1)))e=addDays(t,-1);else if(isOff(addDays(t,-2))&&!isOff(addDays(t,-1)))e=addDays(t,-2);
   if(!e){e=t;let g=0;while(!isOff(e)&&g++<14)e=addDays(e,1)}
   while(isOff(addDays(e,1)))e=addDays(e,1);
   let s=e;while(isOff(addDays(s,-1)))s=addDays(s,-1);
-  return{s,e,manual:false};
+  return{s,e,manual:false,today:t};
 }
 function planWeekend(st){
   const B=parseT(st.bed),W=parseT(st.wake),eB=parseT(st.weBed),eW=parseT(st.weWake),CBT0=cbt0(st,B,W);
@@ -1087,10 +1128,12 @@ function planWeekend(st){
   const mk=(d,o)=>makeDay({...o,date:md(d),iso:isoD(d),zone:home.zone,city:home,tz:''});
   const days=[];
   const last=bk.e,b0=bedOn(0),move=drift>=30;
-  const lastDay=mk(last,{tag:`${tagOf(last)}（休み最終日）`,dir:move?1:0,cbt:CBT0+drift,pb:eB,wake:eW,bed:b0,notes:[
+  /* 休みの途中で作るなら、最終日の起床もふだんの2時間以内にそろえる（一言の案内と同じにする） */
+  const during=bk.today>=bk.s&&bk.today<bk.e,wL=during&&sdiff(eW,W)>120?W+120:eW;
+  const lastDay=mk(last,{tag:`${tagOf(last)}（休み最終日）`,dir:move?1:0,cbt:CBT0+drift,pb:eB,wake:wL,bed:b0,notes:[
     move?`今夜は ${fmt(b0)} を目安に寝る。眠くないのに早く横になっても寝つけないので、無理に早めない`:`今夜はいつもどおり ${fmt(B)} に寝る`,
     `${fmt(b0-120)} から照明を落とし、画面も暗く。明るい店には寄らない`,
-    `夕食は ${fmt(b0-210)} ごろまでに、軽めに`,
+    `夕食は ${fmt(b0-210)} ごろまでに、軽めに。寝る前の酒は眠りを浅くするので控える`,
     `明日は ${fmt(W)} に起きる。目覚ましは1回で起きる`]});
   lastDay.cur=sleepSegs(eB,eW,eB);
   days.push(lastDay);
@@ -1098,11 +1141,14 @@ function planWeekend(st){
     const d=addDays(last,k+1),bed=bedOn(k+1),done=k===need-1;
     days.push(mk(d,{tag:k?`休み明け${k+1}日目`:'休み明け',dir:move?1:0,cbt:CBT0+Math.max(0,drift-60*(k+1)),pb:k?bedOn(k):b0,wake:W,bed,notes:[
       k===0?`${fmt(W)} に起きる。眠くても二度寝しない（ここがいちばん効く）`:`今日も ${fmt(W)} に起きる`,
-      '起きて30分以内に外の光を。普通の日差しで30分、晴れなら15分。通勤は日の当たる側を歩く',
-      '朝食を起きて1時間以内に。少なくてもよいので時刻を守る',
+      '起きて30分以内に外の光を。通勤で歩くあいだも浴びられる',
+      '朝食を起きて1時間以内に。少なくてもよいので時刻を守る。卵・納豆・ヨーグルトなどタンパク質も',
       'カフェインは午前中だけ。昼寝は15時より前に20分まで',
+      ...(mod(W-bedOn(k))<390?[{w:1,t:`昨夜は約${hrs(Math.round(mod(W-bedOn(k))/30)*30)}しか眠れない計算。昼寝を20分とり、長い運転や大事な判断はできれば避ける`}]:[]),
       done?`今夜は ${fmt(bed)} に寝る。これで元どおり`:`今夜は ${fmt(bed)} を目安に。少しずつ平日の時刻へ戻す`]}));
   }
+  /* 休みの途中で作ったときだけ：残りの休みでずれを広げない一言 */
+  const tip=during?`休みの残りの日は、最終日まで、起きる時刻をふだんの2時間以内（${fmt(W+120)}まで）に。1日崩れても、翌日に戻せば十分。`:'';
   const lvl=h<1?'軽い':h<2?'要注意':'大きい';
   const range=`${md(bk.s)}〜${md(bk.e)}`;
   return{
@@ -1110,9 +1156,9 @@ function planWeekend(st){
       ['戻す休み',n>=3?`${n}連休`:'週末',`${range}${bk.manual?'（手で入力）':''}`],
       ['休みのずれ',drift>=15?hrs(drift):'ほぼなし',drift>=15?`体内時計が後ろへずれた・${lvl}`:'平日とほぼ同じ'],
       ['たとえると',twin?`${twin}へ行ったのと同じ`:'ほぼなし',twin?'戻すのは東へ飛ぶのと同じ向き':'そのままで大丈夫'],
-      ['元に戻るまで',`休み明け${need}日目`,`今夜は ${fmt(b0)} を目安に寝る`],
+      ['元に戻るまで',`休み明け${need}日目`,`${md(last)}の夜は ${fmt(b0)} を目安に寝る`],
     ],
-    lead:move?`休みの夜更かしと寝坊で、体内時計は${hrs(drift)}後ろへずれている。戻すのは東へ飛ぶのと同じ向きで、鍵は「休み明けの朝、決まった時刻に起きて、すぐ外の光を浴びる」こと。早く寝ようとするより、早く起きて光を浴びるほうが速く戻る。1日に約1時間ずつ戻る。`:'この休みのずれは小さい。休み明けもいつもの時刻に起きて、朝の光を浴びれば十分。',
+    tip,lead:tip+(move?`休みの夜更かしと寝坊で、体内時計は${hrs(drift)}後ろへずれている。戻すのは東へ飛ぶのと同じ向きで、鍵は「休み明けの朝、決まった時刻に起きて、すぐ外の光を浴びる」こと。早く寝ようとするより、早く起きて光を浴びるほうが速く戻る。1日に約1時間ずつ戻る。`:'この休みのずれは小さい。休み明けもいつもの時刻に起きて、朝の光を浴びれば十分。'),
     groups:[{title:`${n>=3?n+'連休':'週末'}のあと（${range}）`,days}],weekend:true};
 }
 
@@ -1128,7 +1174,7 @@ function track(r,cls=''){
 function lane(meals){return`<div class="lane">${meals.map(m=>`<b style="left:${(m.t/M*100).toFixed(3)}%">${m.n}</b>`).join('')}</div>`}
 function dayHTML(r){
   const det=[];
-  if(!r.flight)det.push(`<span><em>起床</em><span class="t">${fmt(r.wake)}</span></span><span><em>就寝</em><span class="t">${fmt(r.bed)}</span></span>`);
+  if(!r.flight)det.push(`<span><em>起床</em><span class="t">${fmt(r.wake)}</span></span><span><em>就寝</em><span class="t">${r.noBed||fmt(r.bed)}</span></span>`);
   if(len(r.seek))det.push(`<span class="s"><em>光を浴びる</em><span class="t">${ivs(r.seek)}</span>${r.lightMin?`<em class="dose">晴${r.lightMin[0]}分・曇${r.lightMin[1]}分</em>`:''}</span>`);
   if(len(r.avoid))det.push(`<span><em>光を避ける</em><span class="t">${ivs(r.avoid)}</span></span>`);
   if(len(r.ex||[]))det.push(`<span><em>運動・早歩き</em><span class="t">${ivs(r.ex)}</span></span>`);
@@ -1169,7 +1215,7 @@ let lastPlan=null,mcpP=null,calBusy=false,calDone='',resume={sig:'',at:0};
 try{calDone=localStorage.getItem('jisa-cal-done')||''}catch(e){}
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 /* .ics（RFC 5545）。時刻はUTCで書き出し、各予定にポップアップ通知を付ける */
-function localToUtc(local,zone){const g=Date.parse(local+'Z');let u=g-tzOff(zone,g)*6e4;return g-tzOff(zone,u)*6e4}
+function localToUtc(local,zone){const g=Date.parse(local+'Z');let u=g-tzOff(zone,g)*6e4;u=g-tzOff(zone,u)*6e4;const l=u+tzOff(zone,u)*6e4;return l<g?u+(g-l):u}
 const icsT=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const icsEsc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 function icsFold(line){const enc=new TextEncoder();const out=[];let cur='',bytes=0;
@@ -1201,14 +1247,15 @@ function eventsFor(groups){if(window.PLAN_ON===false)return[];
     const pieces=list=>{const L=list.map(x=>x.slice()).sort((a,b)=>a[0]-b[0]);
       if(L.length>1&&L[0][0]===0&&L[L.length-1][1]===M){const last=L.pop();L[0]=[last[0],M+L[0][1]]}
       return L.map(([s,e])=>s<mod(r.wake)?[s+M,e+M]:[s,e])};
-    const desc=[r.tag+(r.tz?'（'+r.tz+'）':''),`起床 ${fmt(r.wake)} / 就寝 ${fmt(r.bed)}`,r.meals.length?`食事 ${r.meals.map(m=>fmt(m.t)).join(' / ')}`:'',len(r.ex||[])?`運動・早歩き ${ivs(r.ex)}`:'',`カフェイン ${r.caff}`,...r.notes.map(n=>typeof n==='string'?n:n.t)].filter(Boolean).join('\n');
+    const desc=[r.tag+(r.tz?'（'+r.tz+'）':''),`起床 ${fmt(r.wake)} / 就寝 ${r.noBed||fmt(r.bed)}`,r.meals.length?`食事 ${r.meals.map(m=>fmt(m.t)).join(' / ')}`:'',len(r.ex||[])?`運動・早歩き ${ivs(r.ex)}`:'',`カフェイン ${r.caff}`,...r.notes.map(n=>typeof n==='string'?n:n.t)].filter(Boolean).join('\n');
     for(const[s,e]of pieces(r.seekIn))ev.push({summary:'時差ほどき｜照明で光を浴びる',startTime:at(s),endTime:at(e),timeZone:r.zone,colorId:'5',rem:0,desc});
     for(const[s,e]of pieces(r.seekOut))ev.push({summary:'時差ほどき｜外で光を浴びる',startTime:at(s),endTime:at(e),timeZone:r.zone,colorId:'5',rem:0,desc});
     if(full)for(const[s,e]of pieces(r.avoid))ev.push({summary:'時差ほどき｜光を避ける',startTime:at(s),endTime:at(e),timeZone:r.zone,colorId:'8',rem:5,desc});
     const b=mod(r.bed)<mod(r.wake)?mod(r.bed)+M:mod(r.bed);
     if(full&&r.bath!=null){const bt=mod(r.bath)<mod(r.wake)?mod(r.bath)+M:mod(r.bath);ev.push({summary:'時差ほどき｜入浴',startTime:at(bt),endTime:at(bt+sdiff(r.bathEnd,r.bath)),timeZone:r.zone,colorId:'3',rem:10,desc})}
-    ev.push({summary:'時差ほどき｜就寝',startTime:at(b),endTime:at(b+15),timeZone:r.zone,colorId:'9',rem:30,desc});
+    if(!r.noBed)ev.push({summary:'時差ほどき｜就寝',startTime:at(b),endTime:at(b+15),timeZone:r.zone,colorId:'9',rem:30,desc});
   }
+  for(const e of ev)if(localToUtc(e.endTime,e.timeZone)<=localToUtc(e.startTime,e.timeZone))e.endTime=new Date(Date.parse(e.endTime+'Z')+36e5).toISOString().slice(0,19);
   return ev;
 }
 const sigOf=ev=>ev.map(e=>e.startTime+e.summary+e.timeZone).join('|');
@@ -1404,15 +1451,15 @@ const el=id=>document.getElementById(id);
 const val=id=>el(id).value;
 function localParts(ms,zone){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);
   return{iso:`${p.year}-${p.month}-${p.day}`,min:(+p.hour%24)*60+ +p.minute}}
-const isPrep=r=>/日前$/.test(r.tag||'');
+const isPrep=r=>!!r._pre||/日前$/.test(r.tag||'');
 
 /* 今日にあたる日。合いきって省いた日は、直前の日の型を今日の日付で使う */
 function currentRow(){
-  let best=null;for(const r of rows){if(localParts(nowUtc,r.zone).iso===r.iso)best=r}
+  let best=null;for(const r of rows){if(localParts(nowUtc,r.zone).iso===r.iso&&!(r.arrUtc>nowUtc))best=r}
   if(best)return best;
   const before=rows.filter(r=>localToUtc(r.iso+'T00:00:00',r.zone)<=nowUtc);if(!before.length)return null;
   const b=before[before.length-1];const iso=localParts(nowUtc,b.zone).iso;
-  return makeDay({...b,iso,date:md(new Date(iso+'T00:00:00Z')),tag:'同調',dir:0,notes:[],blank:undefined,arr:undefined,dep:undefined,_stay:b._stay});
+  return makeDay({...b,iso,date:md(new Date(iso+'T00:00:00Z')),tag:'同調',dir:0,notes:[],blank:undefined,arr:undefined,dep:undefined,noBed:undefined,_stay:b._stay});
 }
 
 /* ---- 保存：いつもの値（ずっと）と、朝の答え（その日だけ） ---- */
@@ -1477,8 +1524,8 @@ function buildItems(r){
   for(const[s,e]of merged(r.ex||[]))push(r._walk?'walk':'ex',s,e);
   for(const m of r.meals)push('meal',off(m.t),null,{label:m.n==='朝'?'朝食':m.n==='昼'?'昼食':'夕食'});
   if(r.bath!=null)push('bath',off(r.bath),off(r.bath)+sdiff(r.bathEnd,r.bath));
-  push('sleep',off(mod(r.bed)),null,r._early?{note:'いつもより30分早く'}:{});
-  if(r.arr!=null)push('arr',r.arr,null);if(r.dep!=null)push('dep',r.dep,null);
+  if(!r.noBed)push('sleep',off(mod(r.bed)),null,r._early?{note:'いつもより30分早く'}:{});
+  if(r.arr!=null)push('arr',r.arr,null);if(r.dep!=null)push('dep',off(r.dep),null);
   return items.sort((a,b)=>a.s-b.s);
 }
 function arc(c,R,s,e){const a=m=>(m/M)*2*Math.PI-Math.PI/2;const p=m=>[c+R*Math.cos(a(m)),c+R*Math.sin(a(m))];const[x1,y1]=p(s),[x2,y2]=p(e);return`M${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${e-s>720?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`}
@@ -1555,8 +1602,9 @@ function render(){
   const lp=localParts(nowUtc,r0.zone);
   const est=estimate(r0),rec=recovery(r0);const lv=rec.lv==null?2:rec.lv;
   /* 朝の答えで組み直した今日 */
-  const r=makeDay({...r0,cbt:est.cbtEst,dir:est.dir,notes:[...(r0.notes||[])],bed:rec.lv===0?r0.bed-30:r0.bed});
-  r._walk=lv<=1;r._early=rec.lv===0;r.arr=r0.arr;r.dep=r0.dep;
+  const prep=isPrep(r0);
+  const r=makeDay({...r0,cbt:prep&&est.dMeas==null?r0.cbt:est.cbtEst,dir:prep?r0.dir:est.dir,notes:[...(r0.notes||[])],bed:rec.lv===0?r0.bed-30:r0.bed});
+  r._walk=lv<=1;r._early=rec.lv===0;r.arr=r0.arr;r.dep=r0.dep;r.noBed=r0.noBed;
   const items=buildItems(r);
   el('tChip').textContent=`${(r0.tz||'').replace('時刻','')||'今日'}・${r0.tag}`;
   /* 時計のずれ（準備中は、どれだけ動かしたか） */
