@@ -1586,7 +1586,7 @@ function recovery(r){
   if(!used)return{lv:null,why:[],respAlert:false,noBase,label:'朝の振り返りで出ます'};
   if(r._gap&&r._stay<=1){s-=0.5;why.push(`寒暖差 ${r._gap}℃`)}
   const lv=respAlert?0:s<=-2?0:s<0?1:s<1?2:3;
-  return{lv,why,respAlert,noBase,label:['回復を優先','控えめに','いつもどおり','負荷をかけてよい'][lv]};
+  return{lv,why,respAlert,noBase,label:['休む日','控えめの日','いつもどおり','よく動ける日'][lv]};
 }
 
 let lastMiss=false;const lastMissSet=v=>{lastMiss=!!v};
@@ -1722,7 +1722,7 @@ function render(){
       <div class="t-bar"><i style="width:${Math.min(100,dd/Math.max(tot,1)*100)}%;background:${dd<60?'#2F4A35':'#161512'}"></i></div><div class="sub">${cmp}</div>`;
   }
   const col=rec.lv==null?'#4d5550':['#a83832','#94602a','#5d7f6a','#2c716e'][rec.lv];
-  el('gRec').innerHTML=`<small>回復度</small><b style="color:${col};${rec.lv==null?'font-size:15px;font-weight:400':''}">${rec.label}</b>
+  el('gRec').innerHTML=`<small>今日の体調</small><b style="color:${col};${rec.lv==null?'font-size:15px;font-weight:400':''}">${rec.label}</b>
     <div class="t-pills">${[0,1,2,3].map(i=>`<span${rec.lv!=null&&i<=rec.lv?` data-on style="--c:${col}"`:''}></span>`).join('')}</div><div class="sub">${rec.lv==null?'今朝の体調だけでも出せます':rec.why.length?rec.why.join('・'):'いつもの自分と同じ範囲'}</div>`;
   const alerts=[];
   if(lastMiss){const g=(lastPlan.groups||[]).find(g=>g.days.includes(r0)),end=mode==='weekend'&&g?g.days[g.days.length-1]:g&&g.days.find(x=>x.tag==='体が合った');
@@ -1730,7 +1730,7 @@ function render(){
   if(sl&&sl.very)alerts.push(`昨夜の睡眠は約${hrs(Math.round(sl.len/30)*30)}。${r._nap?'昼寝を20分とり、':''}長い運転や大事な判断はできれば避けてください。`);
   if(est.opposite)alerts.push(`${est.src}では、体内時計が予定と逆の向きに動いている可能性があります。光を浴びる・避ける時間帯を特に守って、明日の朝もう一度確かめましょう。`);
   if(rec.respAlert)alerts.push('夜の呼吸数が、いつもより毎分3回以上多くなっています。体調を崩す前触れのことがあるので、今日は予定を減らして休みましょう。熱やだるさがあれば、医療機関に相談してください。');
-  if(!isPrep(r0)&&!r0._home&&dd<60&&rec.lv!=null&&rec.lv>=2)alerts.push('時計のずれは1時間以内で、回復度もいつもの範囲です。明日も続けば、着地です。');
+  if(!isPrep(r0)&&!r0._home&&dd<60&&rec.lv!=null&&rec.lv>=2)alerts.push('時計のずれは1時間以内で、体調もいつもの範囲です。明日も続けば、着地です。');
   el('tAlert').innerHTML=alerts.map(a=>`<div class="t-alert"${a.includes('着地')||a.startsWith('<!--ok-->')?' style="border-left-color:#2c716e;color:#2c716e"':''}>${a}</div>`).join('');
   {window.ZEN_GROW=0;
    const inAvoid=(r.avoid||[]).some(([a,b])=>lp.min>=a&&lp.min<b)||(r.sleep||[]).some(([a,b])=>lp.min>=a&&lp.min<b);document.getElementById('app').classList.toggle('dusk',inAvoid);}
