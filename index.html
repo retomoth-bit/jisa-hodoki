@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="海外移動・早朝出発・週末のずれによる時差ぼけを、光・食事・睡眠の時刻で整えるプランナー">
+<meta name="description" content="国外移動・早朝出発・休日のずれによる時差ぼけを、光・食事・睡眠の時刻で整えるプランナー">
 <meta name="theme-color" content="#E0D4B1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -494,7 +494,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
       <div class="t-gauges"><section class="t-g" id="gClock"></section><section class="t-g" id="gRec"></section></div>
       <div id="tAlert"></div>
       <div class="t-dial" id="tDial"></div>
-      <div class="t-legend"><span><i style="background:#EDB51C;height:2px"></i>光を浴びる</span><span><i style="background:repeating-linear-gradient(45deg,#6F746C 0 1px,transparent 1px 3px);height:5px"></i>光を避ける</span><span><i style="background:#2F7F92;height:2px"></i>睡眠</span><span><i style="background:#2F9E68;width:5px;height:5px;border-radius:50%"></i>食事</span><span><i style="background:#D9544B;width:7px;height:7px;border-radius:50%"></i>現在</span></div>
+      <div class="t-legend"><span><i style="background:#EDB51C;height:2px"></i>光を浴びる</span><span><i style="background:repeating-linear-gradient(45deg,#6F746C 0 1px,transparent 1px 3px);height:5px"></i>暗めに過ごす</span><span><i style="background:#2F7F92;height:2px"></i>睡眠</span><span><i style="background:#2F9E68;width:5px;height:5px;border-radius:50%"></i>食事</span><span><i style="background:#D9544B;width:7px;height:7px;border-radius:50%"></i>現在</span></div>
       <section class="t-next" id="tNext"></section>
       <section class="t-list" id="tList"></section>
       <section class="t-in">
@@ -524,7 +524,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
           <p class="base">数字そのものではなく、いつもの自分からのずれを見ます。一度入れれば保存されます。</p>
         </details>
       </section>
-      <div class="t-scrub" id="tScrubBox" hidden><label for="tScrub">試作用：時刻を動かして確かめる <span id="tScrubVal"></span></label><input type="range" id="tScrub" min="0" max="100" step="1"></div>
     </div>
   </div>
 
@@ -547,23 +546,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
           <button type="button" id="pushStop" class="linkbtn" hidden>通知を止める</button>
         </div>
         <label class="chk"><input type="checkbox" id="notifAll"> すべての予定を通知する（光を避ける・入浴も毎日）</label>
-        <p class="hint">ふだんは「光を浴びる」と「就寝」だけ。海外に着いてからの3日間だけ、「光を避ける」と「入浴」も届く。</p>
+        <p class="hint">届くのは「光を浴びる」と「就寝」だけ。国外に着いてからの3日間は、「光を避ける」と「入浴」も届く。</p>
         <p class="hint" id="calInfo">「光を浴びる」「光を避ける」「就寝」を予定として入れる。カレンダーのリマインダーがスマホに通知される。</p>
         <button type="button" id="calBtn" class="calbtn">Googleカレンダーに登録</button>
         <p class="hint" id="calHow" hidden></p>
         <p class="calstatus" id="calStatus" role="status"></p>
       </div>
     </details>
-    <details class="pl-row" id="rowHabit"><summary><span>ふだんの睡眠と場所</span><em id="stHabit"></em></summary>
+    <details class="pl-row" id="rowHabit"><summary><span>生活時間と場所</span><em id="stHabit"></em></summary>
     <form class="panel" id="f" autocomplete="off">
       <div class="modes" role="group" aria-label="モード">
-        <button type="button" data-mode="intl" aria-pressed="true">海外移動</button>
-        <button type="button" data-mode="early" aria-pressed="false">早朝移動</button>
-        <button type="button" data-mode="weekend" aria-pressed="false">休みのずれ</button>
+        <button type="button" data-mode="intl" aria-pressed="true">国外移動</button>
+        <button type="button" data-mode="early" aria-pressed="false">早朝出発</button>
+        <button type="button" data-mode="weekend" aria-pressed="false">休日の調整</button>
       </div>
 
       <fieldset>
-        <legend id="habitLegend" hidden>普段の睡眠</legend>
+        <legend id="habitLegend" hidden>いつもの睡眠</legend>
         <div class="row2">
           <label>就寝<input type="time" id="bed" value="23:30" step="900"></label>
           <label>起床<input type="time" id="wake" value="07:00" step="900"></label>
@@ -616,7 +615,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     </details>
     </div>
     <details class="pl-more"><summary>このアプリの考え方と根拠</summary>
-    <p class="intro">体内時計の位置を推定して、光・食事・睡眠の時刻を日ごとに組み立てる。海外移動も、早朝出発も、休みのずれも同じ仕組みで扱う。</p>
+    <p class="intro">体内時計の位置を推定して、光・食事・睡眠の時刻を日ごとに組み立てる。国外移動も、早朝出発も、休日の調整も同じ仕組みで扱う。</p>
     <div class="guide">
     <section>
       <h3>軸は「体温最低点」</h3>
@@ -1014,7 +1013,7 @@ function planIntl(st){
   const eveOf=(l,w,b)=>{if(l.depMin<300)return null;const n=l.depMin-leadOf(l);if(n>=w)return null;const bed=b-Math.min(120,w-n),z=mod(n-bed);return{need:n,bed,none:z<180||z>720}};
   const eveTxt=(e,l)=>e.none?`明日は${fmt(l.depMin)}発で、眠る時間がほとんどない。早めに休み、残りは移動中に眠る。${fmt(e.need)}には起きる`:`明日は${fmt(l.depMin)}発。今夜は早めに寝て、${fmt(e.need)}までに起きる`;
   const pre0=Math.min(o0.pre,PRE_CAP),ev0=early0?eveOf(L[0],W-dir*pre0,B-dir*pre0):null;
-  const mornTxt=ev0&&ev0.none?`前の晩は早めに休み、眠れない分は移動中に眠る（${fmt(need0)}には起きる）`:early0?`前の晩は早めに寝て、${fmt(need0)}までに起きる`:'前の晩はふだんどおり眠る';
+  const mornTxt=ev0&&ev0.none?`前の晩は早めに休み、眠れない分は移動中に眠る（${fmt(need0)}には起きる）`:early0?`前の晩は早めに寝て、${fmt(need0)}までに起きる`:'前の晩はいつもどおり眠る';
   o0.capped=o0.pre>PRE_CAP;
   if(o0.capped){o0.pre=Math.round(PRE_CAP/5)*5;o0.gain=Math.round(o0.pre*PRE_GAIN/5)*5;o0.post=Math.ceil((o0.T-o0.gain)/o0.rate.post)}
 
@@ -1036,7 +1035,7 @@ function planIntl(st){
   const homeDay=(d,o)=>makeDay({date:md(d),iso:isoD(d),zone:home.zone,city:home,tz:home.name+'時刻',...o});
   if(!moved){pre.length=0;
     pre.push(homeDay(addDays(leave,-1),{tag:'出発1日前',dir:0,cbt:CBT0,pb:B,wake:W,bed:ev0?ev0.bed:B,noBed:ev0&&ev0.none?'移動中':undefined,
-      notes:early0?[]:['ふだんどおりに過ごし、いつもの時刻に寝る。出発前にはずらさない']}))}
+      notes:early0?[]:['いつもどおりに過ごし、いつもの時刻に寝る。出発前に時刻はずらさない']}))}
   if(early0)pre[pre.length-1].notes.unshift({w:1,t:eveTxt(ev0,t0)});
   const dayO=homeDay(leave,{tag:'出発日',dir:o0.T>=15?dir:0,cbt:CBT0-dir*So*PRE_GAIN,pb:B-dir*So,wake:early0?need0:W-dir*So,bed:B-dir*So,
     blank:nightO?[[t0.depMin,early0?need0:W-dir*So]]:[[0,early0?need0:W-dir*So],[t0.depMin,M]],noEx:nightO?undefined:[[Math.max(0,t0.depMin-lead0),t0.depMin]],
@@ -1138,13 +1137,13 @@ function planEarly(st){
   const B=parseT(st.bed),W=parseT(st.wake),CBT0=cbt0(st,B,W),Wn=parseT(st.eWake);
   const home=city(st.origin);const A=sdiff(W,Wn);const P=+st.ePrep;
   const[y,mo,da]=st.eDate.split('-').map(Number);const day=new Date(Date.UTC(y,mo-1,da));
-  if(A<=0)return{summary:[['前倒し','不要','普段より早くない']],lead:'普段の起床より早くないので、調整は不要。',groups:[]};
+  if(A<=0)return{summary:[['前倒し','不要','いつもの起床より早くない']],lead:'いつもの起床より早くないので、調整は不要。',groups:[]};
   const pre=Math.min(A,P*60);const days=[];
   const eB=B-Math.min(A,pre+120),eZ=mod(Wn-eB),eNo=eZ<180||eZ>720?'移動中':undefined;   // 前の晩：早く起きる分だけ早く寝る。普段より早めるのは2時間まで
   const eT=eNo?`明日は${fmt(Wn)}起き。眠る時間がほとんどないので、早めに休み、残りは移動中に眠る`:`明日は${fmt(Wn)}起き。今夜は${fmt(eB)}を目安に寝る`;
   for(let i=1;i<=P;i++){
     const S=Math.max(0,pre-(P-i)*60),Sp=Math.max(0,pre-(P-i+1)*60);
-    const notes=[S?`起床を${fmt(W-S)}に。起きてすぐカーテンを開け、できれば外へ`:'まだ普段どおり。起床時刻をそろえておく'];
+    const notes=[S?`起床を${fmt(W-S)}に。起きてすぐカーテンを開け、できれば外へ`:'まだいつもどおり。起床時刻をそろえておく'];
     if(S)notes.push('夕食を少し早め、夜の照明と画面を落とす。眠くなければ無理に早く寝ない');
     if(i===P)notes.push(eT);
     days.push(makeDay({tag:`${P-i+1}日前`,date:md(addDays(day,-(P-i+1))),iso:isoD(addDays(day,-(P-i+1))),zone:home.zone,city:home,tz:'',dir:S?1:0,cbt:CBT0-S*PRE_GAIN,pb:B-Sp,wake:W-S,bed:i===P?eB:B-Math.max(0,pre-(P-i-1)*60),noBed:i===P?eNo:undefined,notes}));
@@ -1164,9 +1163,9 @@ function planEarly(st){
   tn.push('眠気が来たら12〜14時に20分だけ仮眠');
   tn.push(`今夜は ${fmt(tB)} を目安に、早めに寝る`);
   const travel=makeDay({tag:'移動日',date:md(day),iso:isoD(day),zone:home.zone,city:home,tz:'',dir:1,cbt,pb:eB,wake:Wn,bed:tB,nap:lin(12*60+30,12*60+50),notes:tn,meals:[{t:Wn+30,n:'朝'},{t:Math.min(W+300,Wn+480),n:'昼'},{t:tB-210,n:'夕'}]});
-  const after=makeDay({tag:'翌日',date:md(addDays(day,1)),iso:isoD(addDays(day,1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:tB,wake:W,bed:B,notes:['普段の時刻に戻す。遅らせる方向なので戻りは楽','寝不足分は夜を少し長めにとる。昼寝で埋めない']});
+  const after=makeDay({tag:'翌日',date:md(addDays(day,1)),iso:isoD(addDays(day,1)),zone:home.zone,city:home,tz:'',dir:0,cbt:CBT0,pb:tB,wake:W,bed:B,notes:['いつもの時刻に戻す。遅らせる方向なので戻りは楽','寝不足分は夜を少し長めにとる。昼寝で埋めない']});
   return{
-    summary:[['前倒し幅',hrs(A),`普段${fmt(W)} → ${fmt(Wn)}起き`],['準備',pre?`${hrs(pre)}前倒し`:'準備なし',`${P}日間で`],['当日の不足',A-pre>0?hrs(A-pre):'なし',A-pre>0?'当日は光とカフェインで補う':'体内時計は間に合う']],
+    summary:[['前倒し幅',hrs(A),`起床 ${fmt(W)} → ${fmt(Wn)}`],['準備',pre?`${hrs(pre)}前倒し`:'準備なし',`${P}日間で`],['当日の不足',A-pre>0?hrs(A-pre):'なし',A-pre>0?'当日は光とカフェインで補う':'体内時計は間に合う']],
     lead:`早朝出発は「小さな東行き」。体内時計を前に${hrs(A)}動かす必要がある。準備で前倒しするのは寝る時刻ではなく起きる時刻。起きた直後の光が時計を前に引っぱる。`,
     groups:[...(days.length?[{title:'準備',days}]:[]),{title:'当日と翌日',days:[travel,after]}]};
 }
@@ -1238,17 +1237,17 @@ function planWeekend(st){
       done?`今夜は ${fmt(bed)} に寝る。これで元どおり`:`今夜は ${fmt(bed)} を目安に。少しずつ平日の時刻へ戻す`]}));
   }
   /* 休みの途中で作ったときだけ：残りの休みでずれを広げない一言 */
-  const tip=during?`休みの残りの日は、最終日まで、起きる時刻をふだんの2時間以内（${fmt(W+120)}まで）に。1日崩れても、翌日に戻せば十分。`:'';
+  const tip=during?`休みの残りの日は、最終日まで、起きる時刻をいつもの2時間以内（${fmt(W+120)}まで）に。1日崩れても、翌日に戻せば十分。`:'';
   const lvl=h<1?'軽い':h<2?'要注意':'大きい';
   const range=`${md(bk.s)}〜${md(bk.e)}`;
   return{
     summary:[
-      ['戻す休み',n>=3?`${n}連休`:'週末',`${range}${bk.manual?'（手で入力）':''}`],
-      ['休みのずれ',drift>=15?hrs(drift):'ほぼなし',drift>=15?`体内時計が後ろへずれた・${lvl}`:'平日とほぼ同じ'],
-      ['たとえると',twin?`${twin}へ行ったのと同じ`:'ほぼなし',twin?'戻すのは東へ飛ぶのと同じ向き':'そのままで大丈夫'],
+      ['調整する休日',n>=3?`${n}連休`:'週末',`${range}${bk.manual?'（手で入力）':''}`],
+      ['休日のずれ',drift>=15?hrs(drift):'ほぼなし',drift>=15?`体内時計が後ろへずれた・${lvl}`:'平日とほぼ同じ'],
+      ['時差にたとえると',twin?`${twin}へ行ったのと同じ`:'ほぼなし',twin?'戻すのは東へ飛ぶのと同じ向き':'そのままで大丈夫'],
       ['元に戻るまで',`休み明け${need}日目`,`${md(last)}の夜は ${fmt(b0)} を目安に寝る`],
     ],
-    tip,lead:tip+(move?`休みの夜更かしと寝坊で、体内時計は${hrs(drift)}後ろへずれている。戻すのは東へ飛ぶのと同じ向きで、鍵は「休み明けの朝、決まった時刻に起きて、すぐ外の光を浴びる」こと。早く寝ようとするより、早く起きて光を浴びるほうが速く戻る。1日に約1時間ずつ戻る。`:'この休みのずれは小さい。休み明けもいつもの時刻に起きて、朝の光を浴びれば十分。'),
+    tip,lead:tip+(move?`休みの夜更かしと寝坊で、体内時計は${hrs(drift)}後ろへずれている。戻すのは東へ飛ぶのと同じ向きで、鍵は「休み明けの朝、決まった時刻に起きて、すぐ外の光を浴びる」こと。早く寝ようとするより、早く起きて光を浴びるほうが速く戻る。1日に約1時間ずつ戻る。`:'今回のずれは小さい。休み明けもいつもの時刻に起きて、朝の光を浴びれば十分。'),
     groups:[{title:`${n>=3?n+'連休':'週末'}のあと（${range}）`,days}],weekend:true};
 }
 
@@ -1266,7 +1265,7 @@ function render(){
   document.querySelectorAll('[data-for]').forEach(f=>f.hidden=f.dataset.for!==st.mode);
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
   syncLegFrom();
-  document.getElementById('habitLegend').textContent=st.mode==='weekend'?'平日の睡眠':'普段の睡眠';
+  document.getElementById('habitLegend').textContent=st.mode==='weekend'?'平日の睡眠':'いつもの睡眠';
   document.getElementById('prepVal').textContent=st.prep+'日';
   document.getElementById('ePrepVal').textContent=st.ePrep+'日';
   let p;try{p=st.mode==='intl'?planIntl(st):st.mode==='early'?planEarly(st):planWeekend(st)}catch(e){lastPlan=null;calRefresh();pushUI();calStatus(`計算できません：${e.message}`,true);document.getElementById('outTrip').innerHTML=document.getElementById('outDays').innerHTML=`<p class="lead">入力を確認してください（${e.message}）</p>`;window.todayRefresh&&todayRefresh();return}
@@ -1510,8 +1509,8 @@ init();
 
 /* ---------- 今日：朝の答えと数字で、体内時計の現在地と回復度を出し、今日の予定を組み直す ---------- */
 (function(){
-const DEMO=IN_CLAUDE||/[?&]demo\b/.test(location.search);
-const KIND={sleep:{n:'就寝',c:'#2F7F92'},seek:{n:'外で光を浴びる',c:'#EDB51C'},seekIn:{n:'照明で光を浴びる',c:'#C99A2E'},avoid:{n:'光を避ける',c:'repeating-linear-gradient(45deg,#6F746C 0 1px,transparent 1px 2.5px)'},
+const DEMO=false;   // 試作用の見本の値と時刻つまみは使わない
+const KIND={sleep:{n:'就寝',c:'#2F7F92'},seek:{n:'外で光を浴びる',c:'#EDB51C'},seekIn:{n:'明るい部屋で過ごす',c:'#C99A2E'},avoid:{n:'暗めに過ごす',c:'repeating-linear-gradient(45deg,#6F746C 0 1px,transparent 1px 2.5px)'},
   meal:{n:'食事',c:'#2F9E68'},ex:{n:'運動・早歩き',c:'#A6A45A'},walk:{n:'軽い散歩',c:'#A6A45A'},bath:{n:'入浴',c:'#E88C87'},arr:{n:'到着',c:'#2c716e'},dep:{n:'出発',c:'#2c716e'}};
 const TIP={seekIn:'外は暗い時間。照明を全開に。光療法の機器があれば使う。',
   avoid:'サングラスか、照明を暖色で暗めに。明るい店に寄らない。',meal:'空腹でなくても、この時刻に少し食べる。内臓の時計を合わせる。',ex:'早歩きでもよい。時計を動かす向きに効く時間帯。',
@@ -1655,12 +1654,12 @@ function left(ms){const m=Math.round(ms/6e4);if(m<60)return`あと${m}分`;if(m<
 function stateCard(kind,html){el('tLive').hidden=true;el('tState').hidden=false;el('tState').innerHTML=html;el('tChip').textContent=kind}
 /* ふだんの一日（出発地の時刻、いつもの起床・就寝） */
 function homeRow(){const st=read(),h=city(st.origin),B=parseT(st.bed),W=parseT(st.wake);const iso=localParts(nowUtc,h.zone).iso;
-  return makeDay({tag:'ふだん',date:md(new Date(iso+'T00:00:00Z')),iso,zone:h.zone,city:h,tz:h.name+'時刻',dir:0,cbt:cbt0(st,B,W),wake:W,bed:B,notes:[],_home:true})}
+  return makeDay({tag:'いつもの日',date:md(new Date(iso+'T00:00:00Z')),iso,zone:h.zone,city:h,tz:h.name+'時刻',dir:0,cbt:cbt0(st,B,W),wake:W,bed:B,notes:[],_home:true})}
 function render(){
   if(!el('pToday'))return;
   /* 旅の前・旅のあと・旅程なし：ふだんの一日を円に描き、上に一行だけ添える */
   let r0=null,banner='';
-  if(window.PLAN_ON===false||!lastPlan||!rows.length){r0=homeRow();banner=`<button type="button" class="t-bn" data-go="plan"><small>ふだんの一日</small><span>計画を作る</span><em>›</em></button>`}
+  if(window.PLAN_ON===false||!lastPlan||!rows.length){r0=homeRow();banner=`<button type="button" class="t-bn" data-go="plan"><small>いつもの一日</small><span>計画を作る</span><em>›</em></button>`}
   else{
     const fl=flights.find(f=>nowUtc>=f.depUtc&&nowUtc<f.arrUtc);
     if(fl){stateCard(fl.tag,`<small>${fl.tag}　${left(fl.arrUtc-nowUtc)}で到着</small><b>${fl.title}</b><ul class="notes">${fl.notes.map(n=>`<li>${typeof n==='string'?n:n.t}</li>`).join('')}</ul>`);return}
@@ -1684,7 +1683,7 @@ function render(){
   const more=est.dMeas==null||est.opposite?'':`${est.src}では ${hrs(Math.abs(est.dMeas))}、計画では ${hrs(Math.abs(est.dModel))}。1日の値に振り回されないよう、両方をならして出しています。`;
   const cmp=cmp0+(more?`<div class="more" hidden>${more}</div>`:'');
   if(r0._home){
-    el('gClock').innerHTML=`<small>体内時計</small><b>${est.dMeas==null?'ふだんどおり':dd<30?'いつもどおり':'いつもより'+hrs(dd)+(est.d<0?'早い':'遅い')}</b>
+    el('gClock').innerHTML=`<small>体内時計</small><b>${est.dMeas==null?'いつもどおり':dd<30?'いつもどおり':'いつもより'+hrs(dd)+(est.d<0?'早い':'遅い')}</b>
       <div class="sub">${est.dMeas==null?'朝の3問に答えると、いつもとのずれが分かります':'今朝の答えから'}</div>`;
   }else if(isPrep(r0)){
     el('gClock').innerHTML=`<small>出発前の準備</small><b style="color:var(--paper-ink)">${dd<15?'まだ動かさない':hrs(dd)+(est.d<0?'前へ':'後ろへ')}</b>
@@ -1750,16 +1749,16 @@ function dvItems(r){
   const rng=(s,e)=>`${fmt(s)}–${fmt(e)}`;
   if(r.flight){
     const f=r.sleep.length||r.seek.length||r.avoid.length||r.meals.length;
-    add(-1,fmt(r.from),'dep','出発',`${r.depAt}${f?'':'。短い移動なので、ふだんどおりに。水分はこまめに'}`);
-    add(M*3,fmt(r.to),'arr','着く');
-    for(const[s,e]of seg(r.sleep))add(rel(s),rng(s,e),'sleep','寝る','乗り物の中で');
+    add(-1,fmt(r.from),'dep','出発',`${r.depAt}${f?'':'。短い移動なので、いつもどおりに。水分はこまめに'}`);
+    add(M*3,fmt(r.to),'arr','到着');
+    for(const[s,e]of seg(r.sleep))add(rel(s),rng(s,e),'sleep','睡眠','乗り物の中で');
     for(const[s,e]of seg(r.avoid))add(rel(s),rng(s,e),'avoid','暗めに過ごす','窓を閉め、画面も暗く');
     for(const[s,e]of seg(r.seek))add(rel(s),rng(s,e),'seek','明るく起きて過ごす');
     for(const m of r.meals)add(rel(m.t),fmt(m.t),'meal','食事','軽めに');
     return L.sort((a,b)=>a.o-b.o);
   }
-  if(r.arr==null||night)add(0,fmt(r.wake),'dep','起きる');
-  if(r.arr!=null)add(night?-1:rel(r.arr),fmt(r.arr),'arr','着く',night||r.noBed==='着いたらすぐ'?'着いたらすぐ寝る':'ここから現地の時刻で食べて寝る');
+  if(r.arr==null||night)add(0,fmt(r.wake),'dep','起床');
+  if(r.arr!=null)add(night?-1:rel(r.arr),fmt(r.arr),'arr','到着',night||r.noBed==='着いたらすぐ'?'着いたらすぐ寝る':'ここから現地の時刻で食べて寝る');
   if(r.dep!=null)add(rel(r.dep),fmt(r.dep),'dep','出発',r.noBed?'寝る時刻は、次の「移動」の予定に':'');
   for(const[s,e]of seg(r.seekOut||r.seek))add(rel(s),rng(s,e),'seek','外で光を浴びる',r.lightTxt);
   for(const[s,e]of seg(r.seekIn))add(rel(s),rng(s,e),'seekIn','明るい部屋で過ごす','外が暗い時間。照明を明るく');
@@ -1767,7 +1766,7 @@ function dvItems(r){
   for(const m of r.meals)add(rel(m.t),fmt(m.t),'meal',{朝:'朝食',昼:'昼食',夕:'夕食'}[m.n],m.n==='朝'?'卵・納豆・ヨーグルトなどタンパク質も':'');
   for(const[s,e]of seg(r.ex))add(rel(s),rng(s,e),'ex');
   if(r.bath!=null)add(rel(r.bath),rng(r.bath,r.bathEnd),'bath','',r.bathShower?'暑い時期は10分のシャワーで十分':'40〜42℃の湯に10分');
-  if(!r.noBed)add(rel(r.bed)||M,fmt(r.bed),'sleep','寝る');
+  if(!r.noBed)add(rel(r.bed)||M,fmt(r.bed),'sleep','就寝');
   return L.sort((a,b)=>a.o-b.o);
 }
 function dayView(){
@@ -1826,7 +1825,7 @@ window.PLAN_ON=LS('jisa-plan')!=null?LS('jisa-plan')==='1':hadData;
 if(!hadData){legs=[];renderLegs()}            // 見本の旅程は入れない
 const wz=$('wz'),box=$('wzBox');
 const todayIso=()=>{const z=city($('origin').value).zone,p={};new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return`${p.year}-${p.month}-${p.day}`};
-const MODE_N={intl:'海外へ行く',early:'朝早く出る',weekend:'休みのずれを戻す'};
+const MODE_N={intl:'国外移動',early:'早朝出発',weekend:'休日の調整'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* 画面を1枚出す。q：問い、body：中身、next：次へ（null なら出さない） */
@@ -1850,10 +1849,10 @@ const val=id=>box.querySelector('#'+id).value;
 /* ---- はじめての3問 ---- */
 function onboard(){
   stack=[];
-  step(()=>sheet('いつも何時に寝て、<br>何時に起きますか',`<div class="wz-row"><label>寝る<input type="time" id="w_bed" value="${$('bed').value}" step="900"></label><label>起きる<input type="time" id="w_wake" value="${$('wake').value}" step="900"></label></div>`,
+  step(()=>sheet('いつも何時に寝て、<br>何時に起きますか',`<div class="wz-row"><label>就寝<input type="time" id="w_bed" value="${$('bed').value}" step="900"></label><label>起床<input type="time" id="w_wake" value="${$('wake').value}" step="900"></label></div>`,
     {sub:'目覚ましなしで起きる日の時刻が、いちばん正確です。',back:false,next:()=>{$('bed').value=val('w_bed')||'23:30';$('wake').value=val('w_wake')||'07:00';step(place)}}));
   function place(){sheet('どこに住んでいますか',`<select id="w_home">${CITY_OPTS}</select>`,{sub:'いちばん近い都市を選んでください。',next:()=>{$('origin').value=val('w_home');syncLegFrom();step(purpose)}});box.querySelector('#w_home').value=$('origin').value}
-  function purpose(){sheet('何に使いますか',choices([['intl','海外へ行く','時差のある場所への移動'],['early','朝早く出る','新幹線の始発や早朝便'],['weekend','休みのずれを戻す','週末や連休の夜更かし・寝坊を、休み明けに戻す'],['later','あとで決める','まずは、ふだんの一日を見る']]),{next:null});
+  function purpose(){sheet('何を計画しますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻す'],['later','あとで決める','まずは、いつもの一日を見る']]),{next:null});
     onChoice(v=>{LS('jisa-onboarded','1');save(read());if(v==='later'){close();showTab('today')}else start(v)})}
 }
 
@@ -1907,20 +1906,20 @@ function intlFinish(){
   box.querySelector('#w_prep').oninput=e=>box.querySelector('#w_pv').textContent=e.target.value+'日';
 }
 /* 早朝：日付 → 起きる時刻 → 手段 */
-function earlyDate(){sheet('朝早く出る日は',`<input type="date" id="w_ed" value="${$('eDate').value>todayIso()?$('eDate').value:plusDays(todayIso(),3)}">`,{next:()=>{draft.eDate=val('w_ed');step(earlyWake)}})}
-function earlyWake(){sheet('その日は何時に起きますか',`<input type="time" id="w_ew" value="${$('eWake').value}" step="900">`,{sub:`ふだんは ${$('wake').value} 起き。前の日までに、起きる時刻を少しずつ早めます。`,next:()=>{draft.eWake=val('w_ew');step(earlyBy)}})}
+function earlyDate(){sheet('出発する日は',`<input type="date" id="w_ed" value="${$('eDate').value>todayIso()?$('eDate').value:plusDays(todayIso(),3)}">`,{next:()=>{draft.eDate=val('w_ed');step(earlyWake)}})}
+function earlyWake(){sheet('その日は何時に起きますか',`<input type="time" id="w_ew" value="${$('eWake').value}" step="900">`,{sub:`いつもは ${$('wake').value} 起き。前の日までに、起きる時刻を少しずつ早めます。`,next:()=>{draft.eWake=val('w_ew');step(earlyBy)}})}
 function earlyBy(){sheet('何で移動しますか',choices([['rail','新幹線・電車'],['air','飛行機'],['bus','バス'],['car','車（自分で運転）'],['ship','船']].map(([k,t])=>[k,t,''])),{next:null});
   onChoice(v=>{$('eDate').value=draft.eDate;$('eWake').value=draft.eWake;$('eBy').value=v;commit('early')})}
 /* 休み：次の休みを見せる → 休みの日の睡眠 */
 function wkBreak(){
   $('weFrom').value='';$('weTo').value='';
   let txt='';try{const p=planWeekend(read());txt=p.summary[0][1]+'　'+p.summary[0][2]}catch(e){}
-  sheet('戻したい休みは',`<p class="wz-sum">${esc(txt)}</p>${choices([['ok','この休みで作る',''],['own','期間を自分で入れる','有給でつなげる、年末年始など']])}`,{sub:'休みの最終日の夜から、休み明けに元へ戻す計画を作ります。',next:null});
+  sheet('調整する休日は',`<p class="wz-sum">${esc(txt)}</p>${choices([['ok','この休日で計画する',''],['own','期間を入力する','有給休暇をつなげた連休、年末年始など']])}`,{sub:'休日の最終日の夜から、休み明けにかけて元に戻す計画を作ります。',next:null});
   onChoice(v=>{if(v==='ok')step(wkSleep);else step(wkOwn)});
 }
-function wkOwn(){sheet('休みの期間は',`<div class="wz-row"><label>初日<input type="date" id="w_f" value="${plusDays(todayIso(),1)}"></label><label>最終日<input type="date" id="w_t" value="${plusDays(todayIso(),3)}"></label></div>`,
+function wkOwn(){sheet('休日の期間は',`<div class="wz-row"><label>初日<input type="date" id="w_f" value="${plusDays(todayIso(),1)}"></label><label>最終日<input type="date" id="w_t" value="${plusDays(todayIso(),3)}"></label></div>`,
   {next:()=>{const f=val('w_f'),t=val('w_t');if(!f||!t||t<f){alertMsg('最終日は初日と同じか、あとの日にしてください');return}$('weFrom').value=f;$('weTo').value=t;step(wkSleep)}})}
-function wkSleep(){sheet('この休みは、何時に寝て<br>何時に起きましたか',`<div class="wz-row"><label>寝る<input type="time" id="w_wb" value="${$('weBed').value}" step="900"></label><label>起きる<input type="time" id="w_ww" value="${$('weWake').value}" step="900"></label></div>`,
+function wkSleep(){sheet('休日は、何時に寝て<br>何時に起きましたか',`<div class="wz-row"><label>就寝<input type="time" id="w_wb" value="${$('weBed').value}" step="900"></label><label>起床<input type="time" id="w_ww" value="${$('weWake').value}" step="900"></label></div>`,
   {sub:`だいたいで大丈夫です。平日は ${$('bed').value} に寝て ${$('wake').value} に起きる設定です。`,nextLabel:'計画を作る',next:()=>{$('weBed').value=val('w_wb');$('weWake').value=val('w_ww');commit('weekend')}})}
 
 function commit(m){
@@ -1948,14 +1947,14 @@ function planCard(){
   const has=window.PLAN_ON&&lastPlan&&lastPlan.groups&&lastPlan.groups.length;
   $('rowSum').hidden=$('outDays').hidden=$('daysHead').hidden=!has;$('rowNotif').hidden=!has&&!pushId;
   $('stNotif').textContent=IN_CLAUDE||!PUSH_API?'':pushId?'通知オン':'通知オフ';$('stHabit').textContent=`${$('bed').value}–${$('wake').value}・${$('origin').value}`;
-  if(!has){c.innerHTML=`<small>計画</small><b>まだ計画はありません</b>${choices([['intl','海外へ行く','時差のある場所への移動'],['early','朝早く出る','新幹線の始発や早朝便'],['weekend','休みのずれを戻す','週末や連休の夜更かし・寝坊を、休み明けに戻す']])}`;
+  if(!has){c.innerHTML=`<small>計画</small><b>まだ計画はありません</b>${choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻す']])}`;
     c.querySelectorAll('.wz-choices button').forEach(b=>b.onclick=()=>start(b.dataset.v));return}
   let line='';
   if(mode==='intl')line=[$('origin').value,...legs.map(l=>l.to)].join(' → ')+(legs[0]?`<br><span>${md(new Date(legs[0].date+'T00:00:00Z'))} ${legs[0].time} 発</span>`:'');
   if(mode==='early')line=`${md(new Date($('eDate').value+'T00:00:00Z'))} ${$('eWake').value} 起き・${MODE[$('eBy').value]?MODE[$('eBy').value].n:''}`;
   if(mode==='weekend')line=lastPlan.summary[0][1]+'<br><span>'+lastPlan.summary[0][2]+'</span>';
   c.innerHTML=`<small>${MODE_N[mode]}</small><b>${line}</b><div class="pl-btns"><button type="button" class="ghost" id="plEdit">作り直す</button><button type="button" class="linkbtn" id="plDel">計画を消す</button></div>`;
-  $('plEdit').onclick=()=>{stack=[];step(()=>{sheet('どんな計画を作りますか',choices([['intl','海外へ行く','時差のある場所への移動'],['early','朝早く出る','新幹線の始発や早朝便'],['weekend','休みのずれを戻す','週末や連休の夜更かし・寝坊を、休み明けに戻す']]),{next:null,back:false});onChoice(v=>start(v))})};
+  $('plEdit').onclick=()=>{stack=[];step(()=>{sheet('どんな計画を作りますか',choices([['intl','国外移動','時差のある国や地域への移動'],['early','早朝出発','始発の新幹線や早朝便'],['weekend','休日の調整','週末や連休でずれた睡眠を、休み明けに戻す']]),{next:null,back:false});onChoice(v=>start(v))})};
   $('plDel').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='もう一度押すと消えます';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='計画を消す'}},4000);return}window.PLAN_ON=false;LS('jisa-plan','0');try{if(pushId)pushStop()}catch(e){}render();planCard()};
 }
 window.planCard=planCard;
